@@ -1,0 +1,1136 @@
+
+// CraftCommands Website
+// Navigation and Minecraft Command Generators
+
+const $ = id => document.getElementById(id);
+
+let currentShape = "circle";
+let generatedCommands = [];
+
+const pages = document.querySelectorAll("main > section");
+
+// ==============================
+// WEBSITE NAVIGATION
+// ==============================
+
+function showPage(pageId) {
+
+    if (pageId === "home") {
+        pageId = "categories";
+    }
+
+    pages.forEach(page => {
+        page.hidden = true;
+        page.classList.remove("active-page");
+    });
+
+    const page = $(pageId);
+
+    if (page) {
+        page.hidden = false;
+        page.classList.add("active-page");
+    }
+
+    $("home").hidden = pageId !== "categories";
+
+    window.scrollTo(0, 0);
+}
+
+document.querySelectorAll('a[href^="#"]')
+.forEach(link => {
+
+    link.addEventListener("click", event => {
+
+        event.preventDefault();
+
+        const pageId = link
+            .getAttribute("href")
+            .substring(1);
+
+        showPage(pageId);
+    });
+});
+
+// Add Home buttons to categories
+
+pages.forEach(page => {
+
+    if (
+        page.id !== "categories" &&
+        page.id !== "buildingGenerator"
+    ) {
+
+        const button = document.createElement("button");
+
+        button.textContent = "← Back to Home";
+        button.className = "back-button";
+
+        button.addEventListener("click", () => {
+            showPage("categories");
+        });
+
+        page.prepend(button);
+    }
+});
+
+// ==============================
+// DARK AND LIGHT MODE
+// ==============================
+
+$("themeButton").addEventListener("click", () => {
+
+    document.body.classList.toggle("light-mode");
+
+    const light = document.body
+        .classList.contains("light-mode");
+
+    $("themeButton").textContent = light ? "☀️" : "🌙";
+
+    localStorage.setItem(
+        "craftTheme",
+        light ? "light" : "dark"
+    );
+});
+
+if (localStorage.getItem("craftTheme") === "light") {
+
+    document.body.classList.add("light-mode");
+
+    $("themeButton").textContent = "☀️";
+}
+
+// ==============================
+// BUILDING SHAPE SETTINGS
+// ==============================
+
+const shapeSettings = {
+
+    circle: {
+        title: "⭕ Build a Circle",
+        fields: ["radius"]
+    },
+
+    square: {
+        title: "🔲 Build a Square",
+        fields: ["length"]
+    },
+
+    sphere: {
+        title: "🌐 Build a Sphere",
+        fields: ["radius"]
+    },
+
+    cube: {
+        title: "🧊 Build a Cube",
+        fields: ["length"]
+    },
+
+    pyramid: {
+        title: "🔺 Build a Pyramid",
+        fields: ["length", "height"]
+    },
+
+    cylinder: {
+        title: "🛢️ Build a Cylinder",
+        fields: ["radius", "height"]
+    },
+
+    rectangle: {
+        title: "▭ Build a Rectangle",
+        fields: ["length", "width"]
+    },
+
+    wall: {
+        title: "🧱 Build a Wall",
+        fields: ["length", "height"]
+    },
+
+    house: {
+        title: "🏠 Build a House",
+        fields: ["length", "width", "height"]
+    },
+
+    tower: {
+        title: "🏰 Build a Tower",
+        fields: ["radius", "height"]
+    },
+
+    bridge: {
+        title: "🌉 Build a Bridge",
+        fields: ["length", "width"]
+    },
+
+    torus: {
+        title: "🍩 Build a Torus",
+        fields: ["radius", "minorRadius"]
+    },
+
+    spiral: {
+        title: "🌀 Build a Spiral",
+        fields: ["radius", "height"]
+    },
+
+    floor: {
+        title: "🟫 Build a Floor",
+        fields: ["length", "width"]
+    },
+
+    clear: {
+        title: "💨 Clear an Area",
+        fields: ["length", "width", "height"]
+    }
+};
+
+// ==============================
+// OPEN BUILDING GENERATOR
+// ==============================
+
+document.querySelectorAll(".shape-card")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        currentShape = button.dataset.shape;
+
+        const settings = shapeSettings[currentShape];
+
+        $("generatorTitle").textContent = settings.title;
+
+        [
+            "radius",
+            "length",
+            "width",
+            "height",
+            "minorRadius"
+        ].forEach(field => {
+
+            $(field + "Field").hidden =
+                !settings.fields.includes(field);
+        });
+
+        $("block").disabled = currentShape === "clear";
+
+        $("shapeType").disabled = [
+            "clear", "house", "tower",
+            "wall", "floor", "bridge", "spiral"
+        ].includes(currentShape);
+
+        generatedCommands = [];
+
+        $("generatedCommand").value = "";
+        $("blockCount").textContent = "0";
+        $("generatedCount").textContent = "0";
+        $("generatorWarning").textContent = "";
+
+        showPage("buildingGenerator");
+
+        drawPreview();
+    });
+});
+
+$("backButton").addEventListener("click", () => {
+
+    showPage("building");
+});
+
+// ==============================
+// COORDINATE SYSTEM
+// ==============================
+
+function coordinate(base, offset) {
+
+    base = base.trim();
+
+    if (base.startsWith("~")) {
+
+        const number =
+            Number(base.substring(1) || 0) + offset;
+
+        return number === 0 ? "~" : "~" + number;
+    }
+
+    return String(Number(base) + offset);
+}
+
+// ==============================
+// GENERATE COMMANDS
+// ==============================
+
+function generateCommands() {
+
+    const radius = Number($("radius").value);
+    const length = Number($("length").value);
+    const width = Number($("width").value);
+    const height = Number($("height").value);
+    const minor = Number($("minorRadius").value);
+
+    const dimensions = {
+        radius, length, width, height,
+        minorRadius: minor
+    };
+
+    const block = currentShape === "clear"
+        ? "air"
+        : $("block").value.trim();
+
+    const hollow =
+        $("shapeType").value === "hollow";
+
+    const X = $("positionX").value.trim();
+    const Y = $("positionY").value.trim();
+    const Z = $("positionZ").value.trim();
+
+    generatedCommands = [];
+
+    $("generatedCommand").value = "";
+    $("generatedCount").textContent = "0";
+    $("blockCount").textContent = "0";
+    $("generatorWarning").textContent = "";
+
+    let blockCount = 0;
+
+    // Validate dimensions
+
+    for (const field of shapeSettings[currentShape].fields) {
+
+        const value = dimensions[field];
+
+        if (
+            !Number.isInteger(value) ||
+            value < 1 ||
+            value > 3000
+        ) {
+            $("generatorWarning").textContent =
+                "Enter whole-number dimensions from 1 to 3000.";
+
+            return;
+        }
+    }
+
+    // Validate block identifier
+
+    if (!/^(?:[a-z0-9_]+:)?[a-z0-9_]+$/.test(block)) {
+
+        $("generatorWarning").textContent =
+            "Enter a valid Minecraft block identifier.";
+
+        return;
+    }
+
+    // Validate coordinates
+
+    if (![X, Y, Z].every(value =>
+        /^(?:~-?\d*|-?\d+)$/.test(value) &&
+        value !== "~-"
+    )) {
+
+        $("generatorWarning").textContent =
+            "Use integer coordinates or relative coordinates such as ~ or ~-1.";
+
+        return;
+    }
+
+    // Prevent extremely large browser workloads
+
+    if (
+        (currentShape === "sphere" && radius > 150) ||
+        (currentShape === "torus" && radius + minor > 150)
+    ) {
+
+        $("generatorWarning").textContent =
+            "This 3D generator currently supports a maximum outer radius of 150 blocks. Circles support up to 3000.";
+
+        return;
+    }
+
+    const MAX_COMMANDS = 100000;
+
+    // Split large fill operations into smaller regions
+
+    function fill(x1, y1, z1, x2, y2, z2, material = block) {
+
+        if (x1 > x2 || y1 > y2 || z1 > z2) {
+            return;
+        }
+
+        const dx = x2 - x1 + 1;
+        const dy = y2 - y1 + 1;
+        const dz = z2 - z1 + 1;
+
+        const volume = dx * dy * dz;
+
+        if (volume > 32768) {
+
+            const sizes = [dx, dy, dz];
+
+            const axis = sizes.indexOf(Math.max(...sizes));
+
+            const low = [x1, y1, z1];
+            const high = [x2, y2, z2];
+
+            const middle = Math.floor(
+                (low[axis] + high[axis]) / 2
+            );
+
+            const firstHigh = [...high];
+            firstHigh[axis] = middle;
+
+            const secondLow = [...low];
+            secondLow[axis] = middle + 1;
+
+            fill(...low, ...firstHigh, material);
+            fill(...secondLow, ...high, material);
+
+            return;
+        }
+
+        if (generatedCommands.length >= MAX_COMMANDS) {
+            throw new Error(
+                "This structure requires too many commands. Try smaller dimensions."
+            );
+        }
+
+        const start = [
+            coordinate(X, x1),
+            coordinate(Y, y1),
+            coordinate(Z, z1)
+        ].join(" ");
+
+        const end = [
+            coordinate(X, x2),
+            coordinate(Y, y2),
+            coordinate(Z, z2)
+        ].join(" ");
+
+        if (volume === 1) {
+
+            generatedCommands.push(
+                `/setblock ${start} ${material}`
+            );
+
+        } else {
+
+            generatedCommands.push(
+                `/fill ${start} ${end} ${material}`
+            );
+        }
+
+        blockCount += volume;
+    }
+
+    // Generate a disk or circular ring
+
+    function circle(r, y1, y2, ring) {
+
+        for (let z = -r; z <= r; z++) {
+
+            const outer = Math.floor(
+                Math.sqrt(r * r - z * z)
+            );
+
+            const innerRadius = r - 1;
+
+            if (!ring || Math.abs(z) > innerRadius) {
+
+                fill(-outer, y1, z, outer, y2, z);
+
+            } else {
+
+                const inner = Math.floor(
+                    Math.sqrt(
+                        innerRadius * innerRadius - z * z
+                    )
+                );
+
+                fill(-outer, y1, z, -inner - 1, y2, z);
+
+                fill(inner + 1, y1, z, outer, y2, z);
+            }
+        }
+    }
+
+    // Generate rectangular outlines
+
+    function rectangle(l, w, y, outline) {
+
+        if (!outline || l <= 2 || w <= 2) {
+
+            fill(0, y, 0, l - 1, y, w - 1);
+
+        } else {
+
+            fill(0, y, 0, l - 1, y, 0);
+
+            fill(0, y, w - 1, l - 1, y, w - 1);
+
+            fill(0, y, 1, 0, y, w - 2);
+
+            fill(l - 1, y, 1, l - 1, y, w - 2);
+        }
+    }
+
+    // Generate a hollow or solid box
+
+    function box(l, w, h, outline) {
+
+        if (!outline || Math.min(l, w, h) <= 2) {
+
+            fill(0, 0, 0, l - 1, h - 1, w - 1);
+
+        } else {
+
+            fill(0, 0, 0, l - 1, 0, w - 1);
+
+            fill(0, h - 1, 0, l - 1, h - 1, w - 1);
+
+            fill(0, 1, 0, 0, h - 2, w - 1);
+
+            fill(l - 1, 1, 0, l - 1, h - 2, w - 1);
+
+            fill(1, 1, 0, l - 2, h - 2, 0);
+
+            fill(1, 1, w - 1, l - 2, h - 2, w - 1);
+        }
+    }
+
+    try {
+
+        switch (currentShape) {
+
+            case "circle":
+
+                circle(radius, 0, 0, hollow);
+                break;
+
+            case "square":
+
+                rectangle(length, length, 0, hollow);
+                break;
+
+            case "rectangle":
+
+                rectangle(length, width, 0, hollow);
+                break;
+
+            case "floor":
+            case "bridge":
+
+                rectangle(length, width, 0, false);
+                break;
+
+            case "cube":
+
+                box(length, length, length, hollow);
+                break;
+
+            case "wall":
+
+                fill(0, 0, 0, length - 1, height - 1, 0);
+                break;
+
+            case "cylinder":
+
+                circle(radius, 0, height - 1, hollow);
+                break;
+
+            case "tower":
+
+                circle(radius, 0, height - 1, true);
+                break;
+
+            case "pyramid":
+
+                for (let y = 0; y < height; y++) {
+
+                    const inset = height === 1 ? 0 :
+                        Math.floor(
+                            y * Math.floor((length - 1) / 2)
+                            / (height - 1)
+                        );
+
+                    const end = length - 1 - inset;
+
+                    if (!hollow || end - inset < 2 || y === 0) {
+
+                        fill(inset, y, inset, end, y, end);
+
+                    } else {
+
+                        fill(inset, y, inset, end, y, inset);
+
+                        fill(inset, y, end, end, y, end);
+
+                        fill(inset, y, inset + 1,
+                            inset, y, end - 1);
+
+                        fill(end, y, inset + 1,
+                            end, y, end - 1);
+                    }
+                }
+
+                break;
+
+            case "sphere":
+
+                for (let y = -radius; y <= radius; y++) {
+
+                    const outerSquared =
+                        radius * radius - y * y;
+
+                    const layerRadius =
+                        Math.floor(Math.sqrt(outerSquared));
+
+                    for (
+                        let z = -layerRadius;
+                        z <= layerRadius;
+                        z++
+                    ) {
+
+                        const outer = Math.floor(
+                            Math.sqrt(outerSquared - z * z)
+                        );
+
+                        const innerSquared =
+                            (radius - 1) ** 2 - y * y - z * z;
+
+                        if (!hollow || innerSquared < 0) {
+
+                            fill(-outer, y, z, outer, y, z);
+
+                        } else {
+
+                            const inner = Math.floor(
+                                Math.sqrt(innerSquared)
+                            );
+
+                            fill(-outer, y, z, -inner - 1, y, z);
+
+                            fill(inner + 1, y, z, outer, y, z);
+                        }
+                    }
+                }
+
+                break;
+
+            case "house":
+
+                if (length < 3 || width < 3 || height < 4) {
+
+                    throw new Error(
+                        "A house needs length and width of at least 3 and height of at least 4."
+                    );
+                }
+
+                box(length, width, height, true);
+
+                const door = Math.floor(length / 2);
+
+                fill(door, 1, 0, door, 2, 0, "air");
+
+                break;
+
+            case "torus":
+
+                if (minor >= radius) {
+
+                    throw new Error(
+                        "Minor radius must be smaller than the main radius."
+                    );
+                }
+
+                for (let y = -minor; y <= minor; y++) {
+
+                    for (
+                        let z = -radius - minor;
+                        z <= radius + minor;
+                        z++
+                    ) {
+
+                        let start = null;
+
+                        for (
+                            let x = -radius - minor;
+                            x <= radius + minor + 1;
+                            x++
+                        ) {
+
+                            const d = Math.hypot(
+                                Math.hypot(x, z) - radius,
+                                y
+                            );
+
+                            const inside =
+                                d <= minor &&
+                                (!hollow || d > minor - 1);
+
+                            if (inside && start === null) {
+                                start = x;
+                            }
+
+                            if (!inside && start !== null) {
+
+                                fill(start, y, z, x - 1, y, z);
+
+                                start = null;
+                            }
+                        }
+                    }
+                }
+
+                break;
+
+            case "spiral":
+
+                const visited = new Set();
+
+                for (let y = 0; y < height; y++) {
+
+                    const steps = Math.min(
+                        20000,
+                        Math.max(16, Math.ceil(2 * Math.PI * radius))
+                    );
+
+                    // One full turn every 10 blocks
+
+                    const angle = 2 * Math.PI * y / 10;
+
+                    const x = Math.round(
+                        radius * Math.cos(angle)
+                    );
+
+                    const z = Math.round(
+                        radius * Math.sin(angle)
+                    );
+
+                    const key = `${x},${y},${z}`;
+
+                    if (!visited.has(key)) {
+
+                        fill(x, y, z, x, y, z);
+
+                        visited.add(key);
+                    }
+                }
+
+                break;
+
+            case "clear":
+
+                box(length, width, height, false);
+                break;
+        }
+
+    } catch (error) {
+
+        generatedCommands = [];
+
+        $("generatorWarning").textContent = error.message;
+
+        return;
+    }
+
+    // Display generated commands
+
+    $("generatedCommand").value =
+        generatedCommands.join("\n");
+
+    $("blockCount").textContent =
+        blockCount.toLocaleString();
+
+    $("generatedCount").textContent =
+        generatedCommands.length.toLocaleString();
+
+    $("generatorWarning").textContent =
+        "Run commands from the same origin with cheats enabled. Large structures require loaded chunks and may cause lag.";
+
+    if (generatedCommands.length > 1000) {
+
+        $("generatorWarning").textContent +=
+            " Downloading the command list is recommended.";
+    }
+
+    if (currentShape === "house") {
+
+        $("generatorWarning").textContent +=
+            " The count includes blocks modified when opening the doorway.";
+    }
+
+    drawPreview();
+}
+
+$("generateButton").addEventListener(
+    "click",
+    generateCommands
+);
+
+// ==============================
+// BUILDING PREVIEW
+// ==============================
+
+function drawPreview() {
+
+    const canvas = $("shapePreview");
+    const ctx = canvas.getContext("2d");
+
+    const radius = Number($("radius").value);
+
+    const hollow =
+        $("shapeType").value === "hollow";
+
+    const block = $("block").value.trim()
+        .replace("minecraft:", "");
+
+    const colors = {
+
+        diamond_block: "#50dfd8",
+        gold_block: "#f4d03f",
+        emerald_block: "#25c76c",
+        stone: "#999999",
+        glass: "#afdce8",
+        oak_planks: "#b78b50",
+        obsidian: "#594574",
+        red_concrete: "#b52a2a",
+        blue_concrete: "#344bc4",
+        white_concrete: "#eeeeee",
+        light_gray_concrete: "#aaaaaa",
+        black_concrete: "#222222",
+        grass_block: "#70b641"
+    };
+
+    const color = colors[block] || "#70b641";
+
+    ctx.fillStyle = "#111a11";
+
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = color;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    ctx.beginPath();
+
+    if ([
+        "circle", "sphere",
+        "cylinder", "tower"
+    ].includes(currentShape)) {
+
+        ctx.arc(cx, cy, 130, 0, Math.PI * 2);
+
+        if (hollow || currentShape === "tower") {
+            ctx.stroke();
+        } else {
+            ctx.fill();
+        }
+
+    } else if (currentShape === "torus") {
+
+        ctx.lineWidth = 35;
+
+        ctx.arc(cx, cy, 115, 0, Math.PI * 2);
+
+        ctx.stroke();
+
+    } else if (currentShape === "spiral") {
+
+        for (let a = 0; a <= 6 * Math.PI; a += 0.04) {
+
+            const r = 7 * a;
+
+            const x = cx + r * Math.cos(a);
+            const y = cy + r * Math.sin(a);
+
+            if (a === 0) {
+                ctx.moveTo(x, y);
+            } else {
+                ctx.lineTo(x, y);
+            }
+        }
+
+        ctx.stroke();
+
+    } else if (currentShape === "pyramid") {
+
+        ctx.moveTo(cx, 60);
+        ctx.lineTo(cx - 150, 320);
+        ctx.lineTo(cx + 150, 320);
+        ctx.closePath();
+
+        hollow ? ctx.stroke() : ctx.fill();
+
+    } else {
+
+        const l = Math.max(1, Number($("length").value));
+        const w = ["square", "cube"].includes(currentShape)
+            ? l
+            : currentShape === "wall"
+            ? Number($("height").value)
+            : Math.max(1, Number($("width").value));
+
+        const scale = 260 / Math.max(l, w);
+
+        const drawW = l * scale;
+        const drawH = w * scale;
+
+        const x = cx - drawW / 2;
+        const y = cy - drawH / 2;
+
+        if (hollow || currentShape === "house") {
+
+            ctx.strokeRect(x, y, drawW, drawH);
+
+        } else {
+
+            ctx.fillRect(x, y, drawW, drawH);
+        }
+    }
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "16px monospace";
+    ctx.textAlign = "center";
+
+    ctx.fillText(
+        "Scaled shape preview",
+        cx,
+        25
+    );
+
+    if (shapeSettings[currentShape].fields.includes("radius")) {
+
+        ctx.fillText(
+            "Radius: " + radius + " blocks",
+            cx,
+            canvas.height - 15
+        );
+    }
+}
+
+// Update preview when values change
+
+[
+    "radius",
+    "length",
+    "width",
+    "height",
+    "minorRadius",
+    "block",
+    "shapeType"
+].forEach(id => {
+
+    $(id).addEventListener("input", () => {
+
+        generatedCommands = [];
+
+        $("generatedCommand").value = "";
+        $("blockCount").textContent = "0";
+        $("generatedCount").textContent = "0";
+
+        drawPreview();
+    });
+});
+
+// ==============================
+// COPY AND DOWNLOAD COMMANDS
+// ==============================
+
+async function copyText(text) {
+
+    if (!text) {
+        alert("Generate commands first!");
+        return;
+    }
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        alert("Commands copied!");
+
+    } catch {
+
+        alert("Unable to copy automatically. Select and copy the text manually.");
+    }
+}
+
+$("copyGenerated").addEventListener("click", () => {
+
+    copyText(generatedCommands.join("\n"));
+});
+
+$("downloadCommands").addEventListener("click", () => {
+
+    if (generatedCommands.length === 0) {
+
+        alert("Generate commands first!");
+
+        return;
+    }
+
+    const content = generatedCommands
+        .map(command => command.replace(/^\//, ""))
+        .join("\n");
+
+    const file = new Blob(
+        [content],
+        { type: "text/plain" }
+    );
+
+    const url = URL.createObjectURL(file);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+        currentShape + ".mcfunction";
+
+    link.click();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+// Invalidate commands when position or edition changes
+
+[
+    "positionX",
+    "positionY",
+    "positionZ",
+    "edition"
+].forEach(id => {
+
+    $(id).addEventListener("input", () => {
+
+        generatedCommands = [];
+
+        $("generatedCommand").value = "";
+        $("generatedCount").textContent = "0";
+        $("blockCount").textContent = "0";
+    });
+});
+
+// ==============================
+// COPY BUTTONS FOR OTHER COMMANDS
+// ==============================
+
+document.querySelectorAll(".command-card")
+.forEach(card => {
+
+    const command = card.querySelector("code");
+
+    if (command) {
+
+        const button = document.createElement("button");
+
+        button.textContent = "📋 Copy Command";
+
+        button.addEventListener("click", () => {
+
+            copyText(command.textContent.trim());
+        });
+
+        card.appendChild(button);
+    }
+});
+
+// ==============================
+// COMMAND DATABASE
+// ==============================
+
+let commandDatabase = [];
+
+async function loadCommands() {
+
+    try {
+
+        const response = await fetch("commands.json");
+
+        if (!response.ok) {
+            throw new Error("Database not found");
+        }
+
+        commandDatabase = await response.json();
+
+        displayCommands();
+
+    } catch {
+
+        $("commandCount").textContent =
+            "Command database will be added in Step 5.";
+    }
+}
+
+function displayCommands() {
+
+    const search = $("searchInput")
+        .value.toLowerCase();
+
+    const edition = $("editionFilter").value;
+
+    const filtered = commandDatabase.filter(command => {
+
+        const matchesSearch = (
+            command.name + " " +
+            command.description + " " +
+            command.example
+        ).toLowerCase().includes(search);
+
+        const matchesEdition =
+            edition === "all" ||
+            command.edition === "both" ||
+            command.edition === edition;
+
+        return matchesSearch && matchesEdition;
+    });
+
+    $("commandCount").textContent =
+        filtered.length + " commands found";
+
+    $("commandList").replaceChildren();
+
+    filtered.forEach(command => {
+
+        const card = document.createElement("div");
+        card.className = "command-card";
+
+        const title = document.createElement("h3");
+        title.textContent = command.name;
+
+        const description = document.createElement("p");
+        description.textContent = command.description;
+
+        const code = document.createElement("code");
+        code.textContent = command.example;
+
+        const button = document.createElement("button");
+        button.textContent = "📋 Copy Command";
+
+        button.addEventListener("click", () => {
+
+            copyText(command.example);
+        });
+
+        card.append(title, description, code, button);
+
+        $("commandList").appendChild(card);
+    });
+}
+
+$("searchInput").addEventListener(
+    "input",
+    displayCommands
+);
+
+$("editionFilter").addEventListener(
+    "change",
+    displayCommands
+);
+
+// ==============================
+// START WEBSITE
+// ==============================
+
+showPage("categories");
+
+loadCommands();
