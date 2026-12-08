@@ -2,71 +2,477 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CraftCommands</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CraftCommands</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <header>
     <h1>🟩 CraftCommands</h1>
-    <p>The Ultimate Minecraft Command Library</p>
+    <p>The Ultimate Minecraft Command Website</p>
 </header>
 
 <nav>
     <a href="#home">Home</a>
-    <a href="#commands">Commands</a>
-    <a href="#generator">Generator</a>
-    <a href="#tutorials">Tutorials</a>
-    <a href="#favorites">Favorites</a>
-
+    <a href="#building">Building</a>
+    <a href="#weapons">Weapons</a>
+    <a href="#mobs">Mobs</a>
+    <a href="#players">Players</a>
+    <a href="#world">World</a>
+    <a href="#special">Special</a>
+    <a href="#allcommands">All Commands</a>
     <button id="themeButton">🌙</button>
 </nav>
 
 <section id="home" class="hero">
     <h1>Master Every Minecraft Command</h1>
-    <p>Discover, search, learn and copy Minecraft commands.</p>
-    <p>Java Edition | Bedrock Edition</p>
-    <a class="main-button" href="#commands">
+    <p>Build anything. Create anything.</p>
+    <a href="#categories" class="main-button">
         Explore Commands
     </a>
 </section>
 
 <main>
 
-<section id="commands">
+<section id="categories">
 
-    <h2>📚 Minecraft Commands</h2>
+    <h2>📚 Command Categories</h2>
 
-    <input
-        type="search"
-        id="searchInput"
-        placeholder="Search any Minecraft command..."
-    >
+    <div class="card-grid">
 
-    <div class="filters">
+        <a class="category-card" href="#building">
+            <span>🧱</span>
+            <h3>Building Commands</h3>
+            <p>Build circles, squares and structures.</p>
+        </a>
 
-        <select id="editionFilter">
-            <option value="all">All Editions</option>
-            <option value="java">Java Edition</option>
-            <option value="bedrock">Bedrock Edition</option>
-        </select>
+        <a class="category-card" href="#weapons">
+            <span>⚔️</span>
+            <h3>Weapons & Armor</h3>
+        </a>
 
-        <select id="categoryFilter">
-            <option value="all">All Categories</option>
-            <option value="items">Items</option>
-            <option value="players">Players</option>
-            <option value="mobs">Mobs</option>
-            <option value="building">Building</option>
-            <option value="world">World</option>
-            <option value="teleportation">Teleportation</option>
-            <option value="server">Server</option>
-            <option value="advanced">Advanced</option>
-        </select>
+        <a class="category-card" href="#mobs">
+            <span>🧟</span>
+            <h3>Mob Commands</h3>
+        </a>
+
+        <a class="category-card" href="#players">
+            <span>👤</span>
+            <h3>Player Commands</h3>
+        </a>
+
+        <a class="category-card" href="#world">
+            <span>🌍</span>
+            <h3>World Commands</h3>
+        </a>
+
+        <a class="category-card" href="#special">
+            <span>⚡</span>
+            <h3>Special Commands</h3>
+        </a>
+
+        <a class="category-card" href="#commandblocks">
+            <span>🟫</span>
+            <h3>Command Blocks</h3>
+        </a>
+
+        <a class="category-card" href="#allcommands">
+            <span>📖</span>
+            <h3>All Commands</h3>
+        </a>
 
     </div>
+
+</section>
+
+<!-- BUILDING COMMANDS -->
+
+<section id="building">
+
+    <h2>🧱 Building Commands</h2>
+    <p>Choose what you want to build.</p>
+
+    <div class="card-grid">
+
+        <button class="shape-card" data-shape="circle">
+            <span>⭕</span>
+            <h3>Build a Circle</h3>
+            <p>Radius: 1–3000 blocks</p>
+        </button>
+
+        <button class="shape-card" data-shape="square">
+            <span>🔲</span>
+            <h3>Build a Square</h3>
+        </button>
+
+        <button class="shape-card" data-shape="sphere">
+            <span>🌐</span>
+            <h3>Build a Sphere</h3>
+        </button>
+
+        <button class="shape-card" data-shape="cube">
+            <span>🧊</span>
+            <h3>Build a Cube</h3>
+        </button>
+
+        <button class="shape-card" data-shape="pyramid">
+            <span>🔺</span>
+            <h3>Build a Pyramid</h3>
+        </button>
+
+        <button class="shape-card" data-shape="cylinder">
+            <span>🛢️</span>
+            <h3>Build a Cylinder</h3>
+        </button>
+
+        <button class="shape-card" data-shape="rectangle">
+            <span>▭</span>
+            <h3>Build a Rectangle</h3>
+        </button>
+
+        <button class="shape-card" data-shape="wall">
+            <span>🧱</span>
+            <h3>Build a Wall</h3>
+        </button>
+
+        <button class="shape-card" data-shape="house">
+            <span>🏠</span>
+            <h3>Build a House</h3>
+        </button>
+
+        <button class="shape-card" data-shape="tower">
+            <span>🏰</span>
+            <h3>Build a Tower</h3>
+        </button>
+
+        <button class="shape-card" data-shape="bridge">
+            <span>🌉</span>
+            <h3>Build a Bridge</h3>
+        </button>
+
+        <button class="shape-card" data-shape="torus">
+            <span>🍩</span>
+            <h3>Build a Torus</h3>
+        </button>
+
+        <button class="shape-card" data-shape="spiral">
+            <span>🌀</span>
+            <h3>Build a Spiral</h3>
+        </button>
+
+        <button class="shape-card" data-shape="floor">
+            <span>🟫</span>
+            <h3>Build a Floor</h3>
+        </button>
+
+        <button class="shape-card" data-shape="clear">
+            <span>💨</span>
+            <h3>Clear an Area</h3>
+        </button>
+
+    </div>
+
+</section>
+
+<!-- BUILDING GENERATOR -->
+
+<section id="buildingGenerator" hidden>
+
+    <h2 id="generatorTitle">Build a Circle</h2>
+
+    <button id="backButton">
+        ← Back to Building Commands
+    </button>
+
+    <label for="edition">Minecraft Edition</label>
+
+    <select id="edition">
+        <option value="java">Java Edition</option>
+        <option value="bedrock">Bedrock Edition</option>
+    </select>
+
+    <div id="radiusField">
+        <label for="radius">Radius (1–3000 blocks)</label>
+        <input id="radius"
+               type="number"
+               min="1"
+               max="3000"
+               step="1"
+               value="10">
+    </div>
+
+    <div id="lengthField" hidden>
+        <label for="length">Length</label>
+        <input id="length"
+               type="number"
+               min="1"
+               max="3000"
+               value="10">
+    </div>
+
+    <div id="widthField" hidden>
+        <label for="width">Width</label>
+        <input id="width"
+               type="number"
+               min="1"
+               max="3000"
+               value="10">
+    </div>
+
+    <div id="heightField" hidden>
+        <label for="height">Height</label>
+        <input id="height"
+               type="number"
+               min="1"
+               max="3000"
+               value="10">
+    </div>
+
+    <div id="minorRadiusField" hidden>
+        <label for="minorRadius">Minor Radius</label>
+        <input id="minorRadius"
+               type="number"
+               min="1"
+               max="3000"
+               value="3">
+    </div>
+
+    <label for="block">Enter Minecraft Block</label>
+
+    <input id="block"
+           type="text"
+           value="diamond_block"
+           placeholder="Enter any Minecraft block">
+
+    <p class="hint">
+        Examples: stone, diamond_block, glass,
+        gold_block, oak_planks, obsidian
+    </p>
+
+    <label for="shapeType">Structure Type</label>
+
+    <select id="shapeType">
+        <option value="hollow">Hollow</option>
+        <option value="filled">Filled</option>
+    </select>
+
+    <h3>Building Position</h3>
+
+    <div class="coordinates">
+
+        <div>
+            <label for="positionX">X</label>
+            <input id="positionX" value="~">
+        </div>
+
+        <div>
+            <label for="positionY">Y</label>
+            <input id="positionY" value="~-1">
+        </div>
+
+        <div>
+            <label for="positionZ">Z</label>
+            <input id="positionZ" value="~">
+        </div>
+
+    </div>
+
+    <button id="generateButton" class="large-button">
+        ⚡ Generate Commands
+    </button>
+
+    <h3>Building Preview</h3>
+
+    <canvas id="shapePreview"
+            width="600"
+            height="400">
+    </canvas>
+
+    <div class="statistics">
+
+        <div>
+            <h3>Blocks Required</h3>
+            <p id="blockCount">0</p>
+        </div>
+
+        <div>
+            <h3>Commands Required</h3>
+            <p id="generatedCount">0</p>
+        </div>
+
+    </div>
+
+    <p id="generatorWarning" class="warning"></p>
+
+    <h3>Generated Commands</h3>
+
+    <textarea id="generatedCommand"
+              rows="12"
+              readonly
+              placeholder="Your commands will appear here">
+    </textarea>
+
+    <button id="copyGenerated">
+        📋 Copy All Commands
+    </button>
+
+    <button id="downloadCommands">
+        ⬇ Download Commands
+    </button>
+
+</section>
+
+<!-- WEAPONS -->
+
+<section id="weapons">
+
+    <h2>⚔️ Weapons & Armor</h2>
+
+    <div class="command-card">
+        <h3>Diamond Sword</h3>
+        <code>/give @p diamond_sword</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Netherite Sword</h3>
+        <code>/give @p netherite_sword</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Sharpness V</h3>
+        <code>/enchant @p sharpness 5</code>
+    </div>
+
+</section>
+
+<!-- MOBS -->
+
+<section id="mobs">
+
+    <h2>🧟 Mob Commands</h2>
+
+    <div class="command-card">
+        <h3>Summon Zombie</h3>
+        <code>/summon zombie</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Summon Creeper</h3>
+        <code>/summon creeper</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Summon Ender Dragon</h3>
+        <code>/summon ender_dragon</code>
+    </div>
+
+</section>
+
+<!-- PLAYERS -->
+
+<section id="players">
+
+    <h2>👤 Player Commands</h2>
+
+    <div class="command-card">
+        <h3>Creative Mode</h3>
+        <code>/gamemode creative</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Survival Mode</h3>
+        <code>/gamemode survival</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Teleport</h3>
+        <code>/tp @p 100 70 100</code>
+    </div>
+
+</section>
+
+<!-- WORLD -->
+
+<section id="world">
+
+    <h2>🌍 World Commands</h2>
+
+    <div class="command-card">
+        <h3>Daytime</h3>
+        <code>/time set day</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Nighttime</h3>
+        <code>/time set night</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Clear Weather</h3>
+        <code>/weather clear</code>
+    </div>
+
+</section>
+
+<!-- SPECIAL -->
+
+<section id="special">
+
+    <h2>⚡ Special Commands</h2>
+
+    <div class="command-card">
+        <h3>Lightning</h3>
+        <code>/summon lightning_bolt</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Get TNT</h3>
+        <code>/give @p tnt 64</code>
+    </div>
+
+</section>
+
+<!-- COMMAND BLOCKS -->
+
+<section id="commandblocks">
+
+    <h2>🟫 Command Blocks</h2>
+
+    <div class="command-card">
+        <h3>Command Block</h3>
+        <code>/give @p command_block</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Repeating Command Block</h3>
+        <code>/give @p repeating_command_block</code>
+    </div>
+
+    <div class="command-card">
+        <h3>Chain Command Block</h3>
+        <code>/give @p chain_command_block</code>
+    </div>
+
+</section>
+
+<!-- ALL COMMANDS -->
+
+<section id="allcommands">
+
+    <h2>📚 All Minecraft Commands</h2>
+
+    <input id="searchInput"
+           type="search"
+           placeholder="Search Minecraft commands">
+
+    <select id="editionFilter">
+        <option value="all">All Editions</option>
+        <option value="java">Java Edition</option>
+        <option value="bedrock">Bedrock Edition</option>
+    </select>
 
     <p id="commandCount"></p>
 
@@ -74,78 +480,13 @@
 
 </section>
 
-<section id="generator">
-
-    <h2>⚡ Command Generator</h2>
-
-    <label for="player">Player:</label>
-    <input id="player" value="@p">
-
-    <label for="item">Item:</label>
-    <input id="item" value="diamond">
-
-    <label for="amount">Amount:</label>
-    <input id="amount" type="number" value="64" min="1">
-
-    <button id="generateButton">
-        Generate Command
-    </button>
-
-    <pre id="generatedCommand"></pre>
-
-    <button id="copyGenerated">
-        Copy Command
-    </button>
-
-</section>
-
-<section id="tutorials">
-
-    <h2>📖 Tutorials</h2>
-
-    <article>
-        <h3>How to use Minecraft commands</h3>
-        <p>1. Enable cheats in your Minecraft world.</p>
-        <p>2. Open the chat window.</p>
-        <p>3. Type or paste your command.</p>
-        <p>4. Press Enter.</p>
-    </article>
-
-    <article>
-        <h3>Target Selectors</h3>
-        <p>@p — Nearest player</p>
-        <p>@a — All players</p>
-        <p>@r — Random player</p>
-        <p>@e — All entities</p>
-        <p>@s — Command executor</p>
-    </article>
-
-    <article>
-        <h3>Command Blocks</h3>
-        <p>Use this command to obtain a command block:</p>
-        <code>/give @p command_block</code>
-    </article>
-
-    <article>
-        <h3>Command References</h3>
-        <a href="https://minecraft.wiki/w/Commands">
-            Minecraft Wiki
-        </a>
-    </article>
-
-</section>
-
-<section id="favorites">
-    <h2>⭐ Favorite Commands</h2>
-    <div id="favoriteList"></div>
-</section>
-
 </main>
 
 <footer>
+    <h3>🟩 CraftCommands</h3>
+    <p>Build. Create. Explore.</p>
     <p>© 2026 CraftCommands</p>
-    <p>Made for Minecraft players.</p>
-    <p>Unofficial fan website. Not affiliated with Mojang or Microsoft.</p>
+    <p>Unofficial Minecraft fan website.</p>
 </footer>
 
 <script src="script.js"></script>
