@@ -1,0 +1,381 @@
+
+[
+    {
+        "name": "/give",
+        "description": "Give items to a player.",
+        "example": "/give @p diamond 64",
+        "edition": "both"
+    },
+    {
+        "name": "/gamemode",
+        "description": "Change your game mode.",
+        "example": "/gamemode creative",
+        "edition": "both"
+    },
+    {
+        "name": "/tp",
+        "description": "Teleport to another location.",
+        "example": "/tp @p 100 70 100",
+        "edition": "both"
+    },
+    {
+        "name": "/summon",
+        "description": "Spawn a Minecraft creature.",
+        "example": "/summon zombie",
+        "edition": "both"
+    },
+    {
+        "name": "/kill",
+        "description": "Remove selected entities.",
+        "example": "/kill @e[type=zombie]",
+        "edition": "both"
+    },
+    {
+        "name": "/fill",
+        "description": "Fill an area with blocks.",
+        "example": "/fill ~ ~ ~ ~10 ~5 ~10 stone",
+        "edition": "both"
+    },
+    {
+        "name": "/setblock",
+        "description": "Place a block at a position.",
+        "example": "/setblock ~ ~-1 ~ diamond_block",
+        "edition": "both"
+    },
+    {
+        "name": "/clone",
+        "description": "Copy a structure.",
+        "example": "/clone 0 64 0 5 69 5 20 64 20",
+        "edition": "both"
+    },
+    {
+        "name": "/weather",
+        "description": "Change the weather.",
+        "example": "/weather clear",
+        "edition": "both"
+    },
+    {
+        "name": "/time",
+        "description": "Change the time of day.",
+        "example": "/time set day",
+        "edition": "both"
+    },
+    {
+        "name": "/difficulty",
+        "description": "Change the game difficulty.",
+        "example": "/difficulty peaceful",
+        "edition": "both"
+    },
+    {
+        "name": "/enchant",
+        "description": "Enchant your held item.",
+        "example": "/enchant @p sharpness 5",
+        "edition": "both"
+    },
+    {
+        "name": "/effect",
+        "description": "Give a player a potion effect.",
+        "example": "/effect give @p speed 60 2",
+        "edition": "java"
+    },
+    {
+        "name": "/effect",
+        "description": "Give a player a potion effect.",
+        "example": "/effect @p speed 60 2",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/clear",
+        "description": "Remove items from your inventory.",
+        "example": "/clear @p",
+        "edition": "both"
+    },
+    {
+        "name": "/xp",
+        "description": "Give experience to a player.",
+        "example": "/xp 100 @p",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/experience",
+        "description": "Give experience levels.",
+        "example": "/experience add @p 100 levels",
+        "edition": "java"
+    },
+    {
+        "name": "/spawnpoint",
+        "description": "Change a player's spawn location.",
+        "example": "/spawnpoint @p ~ ~ ~",
+        "edition": "both"
+    },
+    {
+        "name": "/setworldspawn",
+        "description": "Set the world's spawn location.",
+        "example": "/setworldspawn ~ ~ ~",
+        "edition": "both"
+    },
+    {
+        "name": "/say",
+        "description": "Send a public message.",
+        "example": "/say Welcome to Minecraft!",
+        "edition": "both"
+    },
+    {
+        "name": "/tell",
+        "description": "Send a private message.",
+        "example": "/tell @p Hello!",
+        "edition": "both"
+    },
+    {
+        "name": "/title",
+        "description": "Display a title on the screen.",
+        "example": "/title @a title {\"text\":\"Welcome!\"}",
+        "edition": "java"
+    },
+    {
+        "name": "/title",
+        "description": "Display a title on the screen.",
+        "example": "/title @a title Welcome!",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/execute",
+        "description": "Run a command as another entity.",
+        "example": "/execute as @a run say Hello",
+        "edition": "both"
+    },
+    {
+        "name": "/tag",
+        "description": "Add a tag to a player.",
+        "example": "/tag @p add builder",
+        "edition": "both"
+    },
+    {
+        "name": "/scoreboard",
+        "description": "Create a scoreboard.",
+        "example": "/scoreboard objectives add points dummy",
+        "edition": "both"
+    },
+    {
+        "name": "/gamerule",
+        "description": "Change a gameplay rule.",
+        "example": "/gamerule keepInventory true",
+        "edition": "both"
+    },
+    {
+        "name": "/locate",
+        "description": "Find a nearby plains village.",
+        "example": "/locate structure minecraft:village_plains",
+        "edition": "java"
+    },
+    {
+        "name": "/locate",
+        "description": "Find a nearby village.",
+        "example": "/locate structure village",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/seed",
+        "description": "Display the world seed.",
+        "example": "/seed",
+        "edition": "java"
+    },
+    {
+        "name": "/help",
+        "description": "Display available commands.",
+        "example": "/help",
+        "edition": "both"
+    },
+    {
+        "name": "/list",
+        "description": "Display online players.",
+        "example": "/list",
+        "edition": "both"
+    },
+    {
+        "name": "/op",
+        "description": "Grant operator permissions.",
+        "example": "/op PlayerName",
+        "edition": "both"
+    },
+    {
+        "name": "/deop",
+        "description": "Remove operator permissions.",
+        "example": "/deop PlayerName",
+        "edition": "both"
+    },
+    {
+        "name": "/kick",
+        "description": "Remove a player from the server.",
+        "example": "/kick PlayerName",
+        "edition": "both"
+    },
+    {
+        "name": "/ban",
+        "description": "Ban a player from a server.",
+        "example": "/ban PlayerName",
+        "edition": "java"
+    },
+    {
+        "name": "/pardon",
+        "description": "Unban a player.",
+        "example": "/pardon PlayerName",
+        "edition": "java"
+    },
+    {
+        "name": "/data",
+        "description": "Read entity data.",
+        "example": "/data get entity @s",
+        "edition": "java"
+    },
+    {
+        "name": "/camera",
+        "description": "Reset a player's camera.",
+        "example": "/camera @s clear",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/camerashake",
+        "description": "Create a camera shake effect.",
+        "example": "/camerashake add @p 1 5 positional",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/particle",
+        "description": "Create flame particles.",
+        "example": "/particle minecraft:flame ~ ~1 ~",
+        "edition": "java"
+    },
+    {
+        "name": "/particle",
+        "description": "Create flame particles.",
+        "example": "/particle minecraft:basic_flame_particle ~ ~1 ~",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/playsound",
+        "description": "Play a Minecraft sound.",
+        "example": "/playsound minecraft:entity.experience_orb.pickup master @p",
+        "edition": "java"
+    },
+    {
+        "name": "/stopsound",
+        "description": "Stop sounds for a player.",
+        "example": "/stopsound @p",
+        "edition": "both"
+    },
+    {
+        "name": "/ride",
+        "description": "Mount a nearby horse.",
+        "example": "/ride @s mount @e[type=horse,limit=1,sort=nearest]",
+        "edition": "java"
+    },
+    {
+        "name": "/damage",
+        "description": "Apply damage to a selected entity.",
+        "example": "/damage @p 2",
+        "edition": "both"
+    },
+    {
+        "name": "/bossbar",
+        "description": "Create a custom boss bar.",
+        "example": "/bossbar add minecraft:boss \"My Boss\"",
+        "edition": "java"
+    },
+    {
+        "name": "/forceload",
+        "description": "Keep a chunk loaded.",
+        "example": "/forceload add ~ ~",
+        "edition": "java"
+    },
+    {
+        "name": "/tickingarea",
+        "description": "Keep a Bedrock area loaded.",
+        "example": "/tickingarea add circle ~ ~ ~ 2 builder",
+        "edition": "bedrock"
+    },
+    {
+        "name": "/fillbiome",
+        "description": "Change the biome of an area.",
+        "example": "/fillbiome ~ ~ ~ ~10 ~10 ~10 minecraft:desert",
+        "edition": "java"
+    },
+    {
+        "name": "/datapack",
+        "description": "Display installed data packs.",
+        "example": "/datapack list",
+        "edition": "java"
+    },
+    {
+        "name": "/advancement",
+        "description": "Grant advancements to a player.",
+        "example": "/advancement grant @p everything",
+        "edition": "java"
+    },
+    {
+        "name": "/spectate",
+        "description": "Stop spectating an entity.",
+        "example": "/spectate",
+        "edition": "java"
+    },
+    {
+        "name": "/worldborder",
+        "description": "Change the world border size.",
+        "example": "/worldborder set 1000",
+        "edition": "java"
+    },
+    {
+        "name": "/summon lightning",
+        "description": "Summon a lightning bolt.",
+        "example": "/summon lightning_bolt",
+        "edition": "both"
+    },
+    {
+        "name": "/summon ender dragon",
+        "description": "Spawn an Ender Dragon.",
+        "example": "/summon ender_dragon",
+        "edition": "both"
+    },
+    {
+        "name": "/summon wither",
+        "description": "Spawn a Wither boss.",
+        "example": "/summon wither",
+        "edition": "both"
+    },
+    {
+        "name": "/summon warden",
+        "description": "Spawn a Warden.",
+        "example": "/summon warden",
+        "edition": "both"
+    },
+    {
+        "name": "/summon iron golem",
+        "description": "Spawn an Iron Golem.",
+        "example": "/summon iron_golem",
+        "edition": "both"
+    },
+    {
+        "name": "/give command block",
+        "description": "Obtain a command block.",
+        "example": "/give @p command_block",
+        "edition": "both"
+    },
+    {
+        "name": "/give barrier",
+        "description": "Obtain an invisible barrier block.",
+        "example": "/give @p barrier",
+        "edition": "both"
+    },
+    {
+        "name": "/give structure block",
+        "description": "Obtain a structure block.",
+        "example": "/give @p structure_block",
+        "edition": "both"
+    },
+    {
+        "name": "/fill air",
+        "description": "Clear a selected area.",
+        "example": "/fill ~ ~ ~ ~10 ~10 ~10 air",
+        "edition": "both"
+    }
+]
