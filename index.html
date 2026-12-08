@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftCommands</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>🟩 CraftCommands</h1>
+    <p>The Ultimate Minecraft Command Library</p>
+</header>
+
+<nav>
+    <a href="#home">Home</a>
+    <a href="#commands">Commands</a>
+    <a href="#generator">Generator</a>
+    <a href="#tutorials">Tutorials</a>
+    <a href="#favorites">Favorites</a>
+
+    <button id="themeButton">🌙</button>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Master Every Minecraft Command</h1>
+    <p>Discover, search, learn and copy Minecraft commands.</p>
+    <p>Java Edition | Bedrock Edition</p>
+    <a class="main-button" href="#commands">
+        Explore Commands
+    </a>
+</section>
+
+<main>
+
+<section id="commands">
+
+    <h2>📚 Minecraft Commands</h2>
+
+    <input
+        type="search"
+        id="searchInput"
+        placeholder="Search any Minecraft command..."
+    >
+
+    <div class="filters">
+
+        <select id="editionFilter">
+            <option value="all">All Editions</option>
+            <option value="java">Java Edition</option>
+            <option value="bedrock">Bedrock Edition</option>
+        </select>
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="items">Items</option>
+            <option value="players">Players</option>
+            <option value="mobs">Mobs</option>
+            <option value="building">Building</option>
+            <option value="world">World</option>
+            <option value="teleportation">Teleportation</option>
+            <option value="server">Server</option>
+            <option value="advanced">Advanced</option>
+        </select>
+
+    </div>
+
+    <p id="commandCount"></p>
+
+    <div id="commandList"></div>
+
+</section>
+
+<section id="generator">
+
+    <h2>⚡ Command Generator</h2>
+
+    <label for="player">Player:</label>
+    <input id="player" value="@p">
+
+    <label for="item">Item:</label>
+    <input id="item" value="diamond">
+
+    <label for="amount">Amount:</label>
+    <input id="amount" type="number" value="64" min="1">
+
+    <button id="generateButton">
+        Generate Command
+    </button>
+
+    <pre id="generatedCommand"></pre>
+
+    <button id="copyGenerated">
+        Copy Command
+    </button>
+
+</section>
+
+<section id="tutorials">
+
+    <h2>📖 Tutorials</h2>
+
+    <article>
+        <h3>How to use Minecraft commands</h3>
+        <p>1. Enable cheats in your Minecraft world.</p>
+        <p>2. Open the chat window.</p>
+        <p>3. Type or paste your command.</p>
+        <p>4. Press Enter.</p>
+    </article>
+
+    <article>
+        <h3>Target Selectors</h3>
+        <p>@p — Nearest player</p>
+        <p>@a — All players</p>
+        <p>@r — Random player</p>
+        <p>@e — All entities</p>
+        <p>@s — Command executor</p>
+    </article>
+
+    <article>
+        <h3>Command Blocks</h3>
+        <p>Use this command to obtain a command block:</p>
+        <code>/give @p command_block</code>
+    </article>
+
+    <article>
+        <h3>Command References</h3>
+        <a href="https://minecraft.wiki/w/Commands">
+            Minecraft Wiki
+        </a>
+    </article>
+
+</section>
+
+<section id="favorites">
+    <h2>⭐ Favorite Commands</h2>
+    <div id="favoriteList"></div>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 CraftCommands</p>
+    <p>Made for Minecraft players.</p>
+    <p>Unofficial fan website. Not affiliated with Mojang or Microsoft.</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
