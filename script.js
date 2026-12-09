@@ -1305,3 +1305,186 @@ $("editionFilter").addEventListener(
 showPage("categories");
 
 loadCommands();
+
+// UPDATED CATEGORY COMMAND SYSTEM
+
+const categoryIcons = {
+    weapons: "⚔️",
+    mobs: "🧟",
+    players: "👤",
+    world: "🌍",
+    special: "⚡",
+    commandblocks: "🟫"
+};
+
+function displayCategoryCommands() {
+
+    Object.keys(categoryIcons).forEach(category => {
+
+        const container = document.getElementById(
+            category + "List"
+        );
+
+        if (!container) return;
+
+        container.replaceChildren();
+
+        const commands = commandDatabase.filter(
+            command => command.category === category
+        );
+
+        if (commands.length === 0) {
+            container.textContent =
+                "No commands available yet.";
+            return;
+        }
+
+        commands.forEach(command => {
+
+            const card = document.createElement("button");
+            card.className = "shape-card";
+
+            const icon = document.createElement("span");
+            icon.textContent =
+                command.icon || categoryIcons[category];
+
+            const title = document.createElement("h3");
+            title.textContent =
+                command.title || command.name;
+
+            card.append(icon, title);
+
+            card.addEventListener("click", () => {
+                openCommandDetails(command, category);
+            });
+
+            container.appendChild(card);
+        });
+    });
+}
+
+// INDIVIDUAL COMMAND PAGES
+
+function openCommandDetails(command, category) {
+
+    const container = document.getElementById(
+        category + "List"
+    );
+
+    container.replaceChildren();
+
+    const panel = document.createElement("div");
+    panel.className = "command-card";
+
+    const back = document.createElement("button");
+    back.textContent = "← Back to Commands";
+
+    back.addEventListener("click", () => {
+        displayCategoryCommands();
+    });
+
+    const title = document.createElement("h2");
+    title.textContent = command.title || command.name;
+
+    const description = document.createElement("p");
+    description.textContent = command.description;
+
+    const edition = document.createElement("p");
+
+    edition.textContent =
+        command.edition === "both"
+        ? "Java and Bedrock Edition"
+        : command.edition + " Edition";
+
+    const code = document.createElement("code");
+    code.textContent = command.example;
+
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "📋 Copy Command";
+
+    copyButton.addEventListener("click", () => {
+        copyText(command.example);
+    });
+
+    panel.append(
+        back,
+        title,
+        description,
+        edition,
+        code,
+        copyButton
+    );
+
+    container.appendChild(panel);
+}
+
+// CLEAR OLD GENERATED COMMANDS
+
+function clearOldCommands() {
+
+    generatedCommands = [];
+
+    $("generatedCommand").value = "";
+    $("blockCount").textContent = "0";
+    $("generatedCount").textContent = "0";
+    $("generatorWarning").textContent = "";
+}
+
+$("generateButton").addEventListener(
+    "click",
+    clearOldCommands,
+    true
+);
+
+document.querySelectorAll(".shape-card")
+.forEach(button => {
+    button.addEventListener(
+        "click",
+        clearOldCommands,
+        true
+    );
+});
+
+document.querySelectorAll('a[href^="#"]')
+.forEach(link => {
+    link.addEventListener(
+        "click",
+        clearOldCommands
+    );
+});
+
+$("backButton").addEventListener(
+    "click",
+    clearOldCommands
+);
+
+// LOAD UPDATED COMMAND DATABASE
+
+async function loadUpdatedDatabase() {
+
+    try {
+
+        const response = await fetch(
+            "commands.json",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("Database unavailable");
+        }
+
+        commandDatabase = await response.json();
+
+        displayCommands();
+        displayCategoryCommands();
+
+    } catch (error) {
+
+        $("commandCount").textContent =
+            "Unable to load commands.";
+
+        console.error(error);
+    }
+}
+
+loadUpdatedDatabase();
