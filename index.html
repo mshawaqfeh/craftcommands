@@ -23,6 +23,7 @@
     <a href="#players">Players</a>
     <a href="#world">World</a>
     <a href="#special">Special</a>
+    <a href="#commandblocks">Command Blocks</a>
     <a href="#allcommands">All Commands</a>
     <button id="themeButton">🌙</button>
 </nav>
@@ -46,7 +47,7 @@
         <a class="category-card" href="#building">
             <span>🧱</span>
             <h3>Building Commands</h3>
-            <p>Build circles, squares and structures.</p>
+            <p>Create amazing Minecraft structures.</p>
         </a>
 
         <a class="category-card" href="#weapons">
@@ -181,7 +182,7 @@
 
 <section id="buildingGenerator" hidden>
 
-    <h2 id="generatorTitle">Build a Circle</h2>
+    <h2 id="generatorTitle">Building Generator</h2>
 
     <button id="backButton">
         ← Back to Building Commands
@@ -195,57 +196,77 @@
     </select>
 
     <div id="radiusField">
-        <label for="radius">Radius (1–3000 blocks)</label>
+
+        <label for="radius">
+            Radius (1–3000 blocks)
+        </label>
+
         <input id="radius"
                type="number"
                min="1"
                max="3000"
                step="1"
-               value="10">
+               placeholder="Enter radius">
+
     </div>
 
     <div id="lengthField" hidden>
+
         <label for="length">Length</label>
+
         <input id="length"
                type="number"
                min="1"
                max="3000"
-               value="10">
+               step="1"
+               placeholder="Enter length">
+
     </div>
 
     <div id="widthField" hidden>
+
         <label for="width">Width</label>
+
         <input id="width"
                type="number"
                min="1"
                max="3000"
-               value="10">
+               step="1"
+               placeholder="Enter width">
+
     </div>
 
     <div id="heightField" hidden>
+
         <label for="height">Height</label>
+
         <input id="height"
                type="number"
                min="1"
                max="3000"
-               value="10">
+               step="1"
+               placeholder="Enter height">
+
     </div>
 
     <div id="minorRadiusField" hidden>
+
         <label for="minorRadius">Minor Radius</label>
+
         <input id="minorRadius"
                type="number"
                min="1"
                max="3000"
-               value="3">
+               step="1"
+               placeholder="Enter minor radius">
+
     </div>
 
-    <label for="block">Enter Minecraft Block</label>
+    <label for="block">Minecraft Block</label>
 
     <input id="block"
            type="text"
-           value="diamond_block"
-           placeholder="Enter any Minecraft block">
+           placeholder="Type any Minecraft block">
 
     <p class="hint">
         Examples: stone, diamond_block, glass,
@@ -312,7 +333,7 @@
     <textarea id="generatedCommand"
               rows="12"
               readonly
-              placeholder="Your commands will appear here">
+              placeholder="Your new commands will appear here">
     </textarea>
 
     <button id="copyGenerated">
@@ -331,20 +352,7 @@
 
     <h2>⚔️ Weapons & Armor</h2>
 
-    <div class="command-card">
-        <h3>Diamond Sword</h3>
-        <code>/give @p diamond_sword</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Netherite Sword</h3>
-        <code>/give @p netherite_sword</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Sharpness V</h3>
-        <code>/enchant @p sharpness 5</code>
-    </div>
+    <div id="weaponsList" class="card-grid"></div>
 
 </section>
 
@@ -354,20 +362,7 @@
 
     <h2>🧟 Mob Commands</h2>
 
-    <div class="command-card">
-        <h3>Summon Zombie</h3>
-        <code>/summon zombie</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Summon Creeper</h3>
-        <code>/summon creeper</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Summon Ender Dragon</h3>
-        <code>/summon ender_dragon</code>
-    </div>
+    <div id="mobsList" class="card-grid"></div>
 
 </section>
 
@@ -377,20 +372,7 @@
 
     <h2>👤 Player Commands</h2>
 
-    <div class="command-card">
-        <h3>Creative Mode</h3>
-        <code>/gamemode creative</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Survival Mode</h3>
-        <code>/gamemode survival</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Teleport</h3>
-        <code>/tp @p 100 70 100</code>
-    </div>
+    <div id="playersList" class="card-grid"></div>
 
 </section>
 
@@ -400,20 +382,7 @@
 
     <h2>🌍 World Commands</h2>
 
-    <div class="command-card">
-        <h3>Daytime</h3>
-        <code>/time set day</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Nighttime</h3>
-        <code>/time set night</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Clear Weather</h3>
-        <code>/weather clear</code>
-    </div>
+    <div id="worldList" class="card-grid"></div>
 
 </section>
 
@@ -423,15 +392,7 @@
 
     <h2>⚡ Special Commands</h2>
 
-    <div class="command-card">
-        <h3>Lightning</h3>
-        <code>/summon lightning_bolt</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Get TNT</h3>
-        <code>/give @p tnt 64</code>
-    </div>
+    <div id="specialList" class="card-grid"></div>
 
 </section>
 
@@ -441,20 +402,7 @@
 
     <h2>🟫 Command Blocks</h2>
 
-    <div class="command-card">
-        <h3>Command Block</h3>
-        <code>/give @p command_block</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Repeating Command Block</h3>
-        <code>/give @p repeating_command_block</code>
-    </div>
-
-    <div class="command-card">
-        <h3>Chain Command Block</h3>
-        <code>/give @p chain_command_block</code>
-    </div>
+    <div id="commandblocksList" class="card-grid"></div>
 
 </section>
 
@@ -483,10 +431,15 @@
 </main>
 
 <footer>
+
     <h3>🟩 CraftCommands</h3>
+
     <p>Build. Create. Explore.</p>
+
     <p>© 2026 CraftCommands</p>
+
     <p>Unofficial Minecraft fan website.</p>
+
 </footer>
 
 <script src="script.js"></script>
