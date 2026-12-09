@@ -729,6 +729,177 @@ function generateCommands() {
         return;
     }
 
+    
+// Optimize generated commands
+
+function optimizeCommands(commands) {
+
+    const limit = 32768;
+    const output = [];
+
+    const relative = [X, Y, Z].map(
+        value => value.startsWith("~")
+    );
+
+    function parse(value) {
+        return Number(value.replace("~", "") || 0);
+    }
+
+    function format(value, axis) {
+        if (relative[axis]) {
+            return value === 0 ? "~" : "~" + value;
+        }
+
+        return String(value);
+    }
+
+    function volume(region) {
+        return region.max.reduce(
+            (v, n, i) => v * (n - region.min[i] + 1),
+            1
+        );
+    }
+
+    function merge(regions, axis) {
+
+        const groups = new Map();
+
+        for (const region of regions) {
+
+            const key = JSON.stringify(
+                [0, 1, 2]
+                .filter(i => i !== axis)
+                .map(i => [region.min[i], region.max[i]])
+            );
+
+            if (!groups.has(key)) {
+                groups.set(key, []);
+            }
+
+            groups.get(key).push(region);
+        }
+
+        const merged = [];
+
+        for (const group of groups.values()) {
+
+            group.sort(
+                (a, b) => a.min[axis] - b.min[axis]
+            );
+
+            let current = group[0];
+
+            for (let i = 1; i < group.length; i++) {
+
+                const next = group[i];
+
+                const candidate = {
+                    min: [...current.min],
+                    max: [...current.max],
+                    block: current.block
+                };
+
+                candidate.max[axis] = next.max[axis];
+
+                if (
+                    current.max[axis] + 1 === next.min[axis] &&
+                    volume(candidate) <= limit
+                ) {
+                    current = candidate;
+                } else {
+                    merged.push(current);
+                    current = next;
+                }
+            }
+
+            merged.push(current);
+        }
+
+        return merged;
+    }
+
+    function process(regions) {
+
+        for (let pass = 0; pass < 2; pass++) {
+
+            for (let axis = 0; axis < 3; axis++) {
+                regions = merge(regions, axis);
+            }
+        }
+
+        for (const region of regions) {
+
+            const start = region.min
+                .map(format).join(" ");
+
+            const end = region.max
+                .map(format).join(" ");
+
+            if (volume(region) === 1) {
+
+                output.push(
+                    `/setblock ${start} ${region.block}`
+                );
+
+            } else {
+
+                output.push(
+                    `/fill ${start} ${end} ${region.block}`
+                );
+            }
+        }
+    }
+
+    let regions = [];
+
+    for (const command of commands) {
+
+        const p = command.trim().split(/\s+/);
+
+        const single = p[0] === "/setblock";
+
+        const start = p.slice(1, 4).map(parse);
+
+        const end = single
+            ? [...start]
+            : p.slice(4, 7).map(parse);
+
+        const material = single ? p[4] : p[7];
+
+        if (
+            regions.length &&
+            regions[0].block !== material
+        ) {
+            process(regions);
+            regions = [];
+        }
+
+        regions.push({
+            min: start,
+            max: end,
+            block: material
+        });
+    }
+
+    if (regions.length) {
+        process(regions);
+    }
+
+    return output;
+}
+
+const originalCount = generatedCommands.length;
+
+generatedCommands = optimizeCommands(generatedCommands);
+
+const optimizedCount = generatedCommands.length;
+
+console.log(
+    "Commands reduced from " +
+    originalCount + " to " + optimizedCount
+);
+
+
     // Display generated commands
 
     $("generatedCommand").value =
