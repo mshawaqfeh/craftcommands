@@ -890,8 +890,14 @@ function optimizeCommands(commands) {
 
 const originalCount = generatedCommands.length;
 
-generatedCommands = optimizeCommands(generatedCommands);
+const optimized = optimizeCommands(generatedCommands);
 
+if (
+    optimized.length <= generatedCommands.length &&
+    optimized.join("\n").length <= generatedCommands.join("\n").length
+) {
+    generatedCommands = optimized;
+}
 const optimizedCount = generatedCommands.length;
 
 console.log(
