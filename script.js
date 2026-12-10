@@ -128,7 +128,7 @@ const shapeSettings = {
 
     circle: {
         title: "⭕ Build a Circle",
-        fields: ["radius"]
+fields: ["radius", "height", "width"]
     },
 
     square: {
