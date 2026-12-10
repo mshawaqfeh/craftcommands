@@ -966,7 +966,9 @@ $("generateButton").addEventListener(
 // ==============================
 
 function drawPreview() {
-
+    
+    drawSolidPreview();
+    
     const canvas = $("shapePreview");
     const ctx = canvas.getContext("2d");
 
@@ -1515,3 +1517,168 @@ async function loadUpdatedDatabase() {
 }
 
 loadUpdatedDatabase();
+// =================================
+// 3D SOLID PREVIEW
+// =================================
+
+function drawSolidPreview() {
+
+    const canvas = document.getElementById("solidPreview");
+
+    if (!canvas) return;
+
+    const ctx = canvas.getContext("2d");
+
+    const radius = Math.max(1, Number($("radius").value) || 1);
+    const height = Math.max(1, Number($("height").value) || 1);
+    const width = Math.max(1, Number($("width").value) || 1);
+
+    const cx = 280;
+    const rx = 190;
+    const ry = 65;
+
+    const depth = 5 + Math.min(height, 300) / 300 * 150;
+
+    const bottom = 270;
+    const top = bottom - depth;
+
+    const inner = Math.max(0, 1 - width / radius);
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Background
+
+    ctx.fillStyle = "#121b10";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // Title
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 19px monospace";
+    ctx.textAlign = "center";
+
+    ctx.fillText("3D Solid Preview", 300, 30);
+
+    // Circle wall
+
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, top);
+    ctx.lineTo(cx - rx, bottom);
+
+    ctx.ellipse(
+        cx, bottom, rx, ry,
+        0, Math.PI, 0, true
+    );
+
+    ctx.lineTo(cx + rx, top);
+    ctx.closePath();
+
+    ctx.fillStyle = "#806039";
+    ctx.fill();
+
+    ctx.strokeStyle = "#bc9259";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Top surface
+
+    ctx.beginPath();
+
+    ctx.ellipse(
+        cx, top, rx, ry,
+        0, 0, Math.PI * 2
+    );
+
+    ctx.fillStyle = "#cba269";
+    ctx.fill();
+    ctx.stroke();
+
+    // Hollow center
+
+    if (inner > 0) {
+
+        ctx.beginPath();
+
+        ctx.ellipse(
+            cx, top,
+            rx * inner,
+            ry * inner,
+            0, 0, Math.PI * 2
+        );
+
+        ctx.fillStyle = "#121b10";
+        ctx.fill();
+        ctx.stroke();
+    }
+
+    // Radius measurement
+
+    ctx.strokeStyle = "#ffffff";
+    ctx.setLineDash([6, 4]);
+
+    ctx.beginPath();
+    ctx.moveTo(cx, top);
+    ctx.lineTo(cx + rx, top);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "bold 15px monospace";
+
+    ctx.fillText(
+        "R: " + radius,
+        cx + rx / 2,
+        top - 12
+    );
+
+    // Height measurement
+
+    ctx.strokeStyle = "#72d9ff";
+
+    ctx.beginPath();
+    ctx.moveTo(490, top);
+    ctx.lineTo(505, top);
+    ctx.lineTo(505, bottom);
+    ctx.lineTo(490, bottom);
+    ctx.stroke();
+
+    ctx.fillStyle = "#72d9ff";
+
+    ctx.fillText(
+        "H: " + height,
+        550,
+        top + depth / 2
+    );
+
+    // Width measurement
+
+    ctx.strokeStyle = "#ffb65e";
+    ctx.lineWidth = 4;
+
+    ctx.beginPath();
+    ctx.moveTo(cx - rx, top);
+    ctx.lineTo(cx - rx * inner, top);
+    ctx.stroke();
+
+    ctx.fillStyle = "#ffb65e";
+
+    ctx.fillText(
+        "W: " + width,
+        100,
+        top - 20
+    );
+
+    // Selected dimensions
+
+    ctx.font = "bold 16px monospace";
+
+    ctx.fillStyle = "#ffffff";
+    ctx.fillText("Radius: " + radius, 110, 375);
+
+    ctx.fillStyle = "#72d9ff";
+    ctx.fillText("Height: " + height, 300, 375);
+
+    ctx.fillStyle = "#ffb65e";
+    ctx.fillText("Width: " + width, 490, 375);
+}
