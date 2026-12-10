@@ -472,3 +472,153 @@ footer {
         font-size: 22px;
     }
 }
+/* =================================
+   CRAFTCOMMANDS THEME SYSTEM
+================================= */
+
+/* OVERWORLD */
+
+body[data-theme="overworld"] {
+    --background: #30251b;
+    --surface: #503c29;
+    --text: #ffffff;
+    --green: #a4df66;
+    --border: #795337;
+    --code: #211b14;
+    --header: #41672e;
+    --button: #487e32;
+    --hover: #629e40;
+    --shadow: #263d20;
+    --banner: linear-gradient(#172b1566, #172b15bb),
+              url("overworld-background.jpg");
+}
+
+/* NETHER */
+
+body[data-theme="nether"] {
+    --background: #190e0e;
+    --surface: #301f20;
+    --text: #fff0e6;
+    --green: #ffad61;
+    --border: #99452c;
+    --code: #120909;
+    --header: #481e19;
+    --button: #b73c13;
+    --hover: #e95619;
+    --shadow: #68200c;
+    --banner: linear-gradient(#190e0e22, #190e0e99),
+              url("nether-background.png");
+}
+
+/* DARK DIAMOND */
+
+body[data-theme="diamond"] {
+    --background: #080e16;
+    --surface: #111c29;
+    --text: #e4f7ff;
+    --green: #78f5eb;
+    --border: #286d77;
+    --code: #070d15;
+    --header: #142b36;
+    --button: #16474e;
+    --hover: #21757b;
+    --shadow: #09252c;
+    --banner: linear-gradient(#080e1644, #080e16aa),
+              url("diamond-background.jpg");
+}
+
+/* MINECRAFT INVENTORY */
+
+body[data-theme="inventory"] {
+    --background: #8b8b8b;
+    --surface: #c6c6c6;
+    --text: #202020;
+    --green: #373737;
+    --border: #555555;
+    --code: #eeeeee;
+    --header: #373737;
+    --button: #555555;
+    --hover: #707070;
+    --shadow: #303030;
+    --banner: linear-gradient(#555555, #373737);
+}
+
+/* APPLY THEMES TO ALL PAGES */
+
+body[data-theme] header,
+body[data-theme] footer {
+    background: var(--header);
+    border-color: var(--border);
+    color: white;
+}
+
+body[data-theme] header h1,
+body[data-theme] .hero h1 {
+    color: var(--green);
+    text-shadow: 3px 3px #000000;
+}
+
+body[data-theme] .hero {
+    background-color: var(--header);
+    background-image: var(--banner);
+    background-size: cover;
+    background-position: center;
+    border-color: var(--border);
+    min-height: 350px;
+}
+
+body[data-theme] button,
+body[data-theme] .main-button {
+    background: var(--button);
+    border-color: var(--border);
+    box-shadow: 0 4px var(--shadow);
+    color: white;
+}
+
+body[data-theme] button:hover,
+body[data-theme] .main-button:hover {
+    background: var(--hover);
+}
+
+body[data-theme] .category-card,
+body[data-theme] .shape-card {
+    background: var(--background);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body[data-theme] .category-card:hover,
+body[data-theme] .shape-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 18px var(--green);
+}
+
+body[data-theme] #shapePreview {
+    background: var(--code);
+    border-color: var(--border);
+}
+
+#themeButton {
+    width: auto;
+    max-width: 220px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+body[data-theme="inventory"] .category-card,
+body[data-theme="inventory"] .shape-card,
+body[data-theme="inventory"] main section {
+    border-radius: 0;
+    border: 3px solid #555555;
+    box-shadow: inset 3px 3px #eeeeee;
+}
+
+body[data-theme="inventory"] header h1,
+body[data-theme="inventory"] .hero h1 {
+    color: white;
+}
+
+body[data-theme="inventory"] .category-card,
+body[data-theme="inventory"] .shape-card {
+    background: #a0a0a0;
+}
