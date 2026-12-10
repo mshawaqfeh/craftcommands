@@ -622,3 +622,30 @@ body[data-theme="inventory"] .category-card,
 body[data-theme="inventory"] .shape-card {
     background: #a0a0a0;
 }
+/* MINECRAFTER FONT */
+
+@font-face {
+    font-family: "Minecrafter";
+    src: url("Minecrafter.Reg.ttf") format("truetype");
+    font-display: swap;
+}
+
+body,
+h1, h2, h3, h4,
+button,
+select,
+label,
+.category-card,
+.shape-card {
+    font-family: "Minecrafter", Arial, sans-serif;
+    letter-spacing: 1px;
+}
+
+input,
+textarea,
+pre,
+code,
+#commandOutput {
+    font-family: monospace;
+    letter-spacing: normal;
+}
