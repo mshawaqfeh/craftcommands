@@ -312,10 +312,27 @@
 
     <h3>Building Preview</h3>
 
+    <div id="buildingPreviews"
+     style="display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 15px;">
+
+    <canvas id="solidPreview"
+            width="600"
+            height="400"
+            style="width: 100%;
+                   background: var(--code);
+                   border: 1px solid var(--border);
+                   border-radius: 10px;">
+    </canvas>
+
     <canvas id="shapePreview"
             width="600"
-            height="400">
+            height="400"
+            style="width: 100%;">
     </canvas>
+
+</div>
 
     <div class="statistics">
 
