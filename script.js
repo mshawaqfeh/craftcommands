@@ -1523,162 +1523,375 @@ loadUpdatedDatabase();
 
 function drawSolidPreview() {
 
-    const canvas = document.getElementById("solidPreview");
-
+    const canvas = $("solidPreview");
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
 
     const radius = Math.max(1, Number($("radius").value) || 1);
-    const height = Math.max(1, Number($("height").value) || 1);
+    const length = Math.max(1, Number($("length").value) || 1);
     const width = Math.max(1, Number($("width").value) || 1);
+    const height = Math.max(1, Number($("height").value) || 1);
+    const minor = Math.max(1, Number($("minorRadius").value) || 1);
 
-    const cx = 280;
-    const rx = 190;
-    const ry = 65;
+    const hollow = $("shapeType").value === "hollow";
 
-    const depth = 5 + Math.min(height, 300) / 300 * 150;
+    const colors = getComputedStyle(document.body);
 
-    const bottom = 270;
-    const top = bottom - depth;
+    const background =
+        colors.getPropertyValue("--code").trim() || "#121b10";
 
-    const inner = Math.max(0, 1 - width / radius);
+    const accent =
+        colors.getPropertyValue("--green").trim() || "#d9b47c";
+
+    const textColor =
+        colors.getPropertyValue("--text").trim() || "#ffffff";
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Background
-
-    ctx.fillStyle = "#121b10";
+    ctx.fillStyle = background;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Title
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 19px monospace";
     ctx.textAlign = "center";
-
+    ctx.font = "bold 20px monospace";
+    ctx.fillStyle = textColor;
     ctx.fillText("3D Solid Preview", 300, 30);
 
-    // Circle wall
-
-    ctx.beginPath();
-    ctx.moveTo(cx - rx, top);
-    ctx.lineTo(cx - rx, bottom);
-
-    ctx.ellipse(
-        cx, bottom, rx, ry,
-        0, Math.PI, 0, true
-    );
-
-    ctx.lineTo(cx + rx, top);
-    ctx.closePath();
-
-    ctx.fillStyle = "#806039";
-    ctx.fill();
-
-    ctx.strokeStyle = "#bc9259";
     ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.strokeStyle = accent;
 
-    // Top surface
-
-    ctx.beginPath();
-
-    ctx.ellipse(
-        cx, top, rx, ry,
-        0, 0, Math.PI * 2
-    );
-
-    ctx.fillStyle = "#cba269";
-    ctx.fill();
-    ctx.stroke();
-
-    // Hollow center
-
-    if (inner > 0) {
+    function polygon(points, color) {
 
         ctx.beginPath();
 
-        ctx.ellipse(
-            cx, top,
-            rx * inner,
-            ry * inner,
-            0, 0, Math.PI * 2
-        );
+        points.forEach((p, i) => {
+            if (i === 0) {
+                ctx.moveTo(p[0], p[1]);
+            } else {
+                ctx.lineTo(p[0], p[1]);
+            }
+        });
 
-        ctx.fillStyle = "#121b10";
+        ctx.closePath();
+
+        ctx.fillStyle = color;
         ctx.fill();
         ctx.stroke();
     }
 
-    // Radius measurement
+    function ellipse(x, y, rx, ry, color) {
 
-    ctx.strokeStyle = "#ffffff";
-    ctx.setLineDash([6, 4]);
+        ctx.beginPath();
 
-    ctx.beginPath();
-    ctx.moveTo(cx, top);
-    ctx.lineTo(cx + rx, top);
-    ctx.stroke();
+        ctx.ellipse(
+            x, y, rx, ry,
+            0, 0, Math.PI * 2
+        );
 
-    ctx.setLineDash([]);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.stroke();
+    }
 
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 15px monospace";
+    function cylinder(r, h, thickness, ring) {
 
-    ctx.fillText(
-        "R: " + radius,
-        cx + rx / 2,
-        top - 12
-    );
+        const cx = 280;
+        const rx = 180;
+        const ry = 60;
 
-    // Height measurement
+        const depth = Math.max(
+            5,
+            Math.min(180, 180 * h / Math.max(1, 2 * r))
+        );
 
-    ctx.strokeStyle = "#72d9ff";
+        const bottom = 260;
+        const top = bottom - depth;
 
-    ctx.beginPath();
-    ctx.moveTo(490, top);
-    ctx.lineTo(505, top);
-    ctx.lineTo(505, bottom);
-    ctx.lineTo(490, bottom);
-    ctx.stroke();
+        const inner = ring
+            ? Math.max(0, 1 - thickness / r)
+            : 0;
 
-    ctx.fillStyle = "#72d9ff";
+        ctx.beginPath();
 
-    ctx.fillText(
-        "H: " + height,
-        550,
-        top + depth / 2
-    );
+        ctx.moveTo(cx - rx, top);
+        ctx.lineTo(cx - rx, bottom);
 
-    // Width measurement
+        ctx.ellipse(
+            cx, bottom, rx, ry,
+            0, Math.PI, 0, true
+        );
 
-    ctx.strokeStyle = "#ffb65e";
-    ctx.lineWidth = 4;
+        ctx.lineTo(cx + rx, top);
+        ctx.closePath();
 
-    ctx.beginPath();
-    ctx.moveTo(cx - rx, top);
-    ctx.lineTo(cx - rx * inner, top);
-    ctx.stroke();
+        ctx.fillStyle = "#806039";
+        ctx.fill();
+        ctx.stroke();
 
-    ctx.fillStyle = "#ffb65e";
+        ellipse(cx, top, rx, ry, "#cba269");
 
-    ctx.fillText(
-        "W: " + width,
-        100,
-        top - 20
-    );
+        if (inner > 0) {
+            ellipse(
+                cx, top,
+                rx * inner,
+                ry * inner,
+                background
+            );
+        }
 
-    // Selected dimensions
+        ctx.fillStyle = textColor;
+        ctx.font = "15px monospace";
+        ctx.fillText("Radius: " + r, 280, 350);
+    }
 
-    ctx.font = "bold 16px monospace";
+    function cuboid(l, w, h, outline = false) {
 
-    ctx.fillStyle = "#ffffff";
-    ctx.fillText("Radius: " + radius, 110, 375);
+        const scale = 300 / Math.max(l, w, h);
 
-    ctx.fillStyle = "#72d9ff";
-    ctx.fillText("Height: " + height, 300, 375);
+        const a = Math.max(8, l * scale * 0.75);
+        const b = Math.max(5, w * scale * 0.35);
+        const c = Math.max(5, h * scale * 0.55);
 
-    ctx.fillStyle = "#ffb65e";
-    ctx.fillText("Width: " + width, 490, 375);
+        const x = 300 - (a + b) / 2;
+        const y = 265;
+
+        polygon([
+            [x, y - c],
+            [x + b, y - c - b / 2],
+            [x + a + b, y - c - b / 2],
+            [x + a, y - c]
+        ], "#cba269");
+
+        polygon([
+            [x, y - c],
+            [x + a, y - c],
+            [x + a, y],
+            [x, y]
+        ], "#a47c46");
+
+        polygon([
+            [x + a, y - c],
+            [x + a + b, y - c - b / 2],
+            [x + a + b, y - b / 2],
+            [x + a, y]
+        ], "#806039");
+
+        if (outline && l > 2 && w > 2) {
+
+            const t = Math.min(a, b) * 0.12;
+
+            polygon([
+                [x + t + b * 0.12, y - c - b * 0.06],
+                [x + b * 0.88 + t, y - c - b * 0.44],
+                [x + a + b * 0.88 - t, y - c - b * 0.44],
+                [x + a - t + b * 0.12, y - c - b * 0.06]
+            ], background);
+        }
+    }
+
+    switch (currentShape) {
+
+        case "circle":
+            cylinder(radius, height, width, hollow);
+            break;
+
+        case "square":
+            cuboid(length, length, 1, hollow);
+            break;
+
+        case "sphere": {
+
+            const gradient =
+                ctx.createRadialGradient(
+                    250, 120, 10,
+                    300, 185, 125
+                );
+
+            gradient.addColorStop(0, "#f0d5a0");
+            gradient.addColorStop(1, "#806039");
+
+            ellipse(300, 185, 125, 125, gradient);
+
+            ctx.beginPath();
+            ctx.ellipse(
+                300, 185, 125, 40,
+                0, 0, Math.PI * 2
+            );
+            ctx.stroke();
+
+            break;
+        }
+
+        case "cube":
+            cuboid(length, length, length);
+            break;
+
+        case "pyramid":
+
+            polygon([
+                [120, 260],
+                [300, 300],
+                [480, 240],
+                [300, 200]
+            ], "#806039");
+
+            polygon([
+                [120, 260],
+                [300, 65],
+                [300, 300]
+            ], "#cba269");
+
+            polygon([
+                [300, 65],
+                [480, 240],
+                [300, 300]
+            ], "#a47c46");
+
+            break;
+
+        case "cylinder":
+            cylinder(radius, height, 1, hollow);
+            break;
+
+        case "rectangle":
+            cuboid(length, width, 1, hollow);
+            break;
+
+        case "wall":
+            cuboid(length, 1, height);
+            break;
+
+        case "house":
+
+            cuboid(length, width, height);
+
+            polygon([
+                [170, 180],
+                [300, 65],
+                [430, 180]
+            ], "#cba269");
+
+            ctx.fillStyle = background;
+            ctx.fillRect(270, 210, 45, 55);
+
+            break;
+
+        case "tower":
+            cylinder(radius, height, 1, true);
+            break;
+
+        case "bridge":
+
+            cuboid(length, width, 1);
+
+            ctx.fillStyle = "#806039";
+
+            ctx.fillRect(180, 265, 20, 55);
+            ctx.fillRect(380, 265, 20, 55);
+
+            break;
+
+        case "torus": {
+
+            const inner = Math.max(
+                0,
+                (radius - minor) / (radius + minor)
+            );
+
+            ellipse(300, 205, 180, 90, "#806039");
+            ellipse(300, 175, 180, 75, "#cba269");
+
+            if (inner > 0) {
+                ellipse(
+                    300, 175,
+                    180 * inner,
+                    75 * inner,
+                    background
+                );
+            }
+
+            break;
+        }
+
+        case "spiral":
+
+            ctx.beginPath();
+
+            for (let i = 0; i <= 360; i++) {
+
+                const t = i / 360;
+                const angle = t * Math.PI * 8;
+
+                const x =
+                    300 + 130 * Math.cos(angle);
+
+                const y =
+                    290 - t * 200
+                    + 35 * Math.sin(angle);
+
+                if (i === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            }
+
+            ctx.lineWidth = 10;
+            ctx.stroke();
+
+            break;
+
+        case "floor":
+            cuboid(length, width, 1);
+            break;
+
+        case "clear":
+
+            ctx.setLineDash([8, 5]);
+
+            cuboid(length, width, height);
+
+            ctx.setLineDash([]);
+
+            break;
+    }
+
+    // Display selected dimensions
+
+    const dimensions = {
+        radius: radius,
+        length: length,
+        width: width,
+        height: height,
+        minorRadius: minor
+    };
+
+    const labels = {
+        radius: "Radius",
+        length: "Length",
+        width: currentShape === "circle"
+            ? "Wall thickness" : "Width",
+        height: "Height",
+        minorRadius: "Tube radius"
+    };
+
+    const fields = shapeSettings[currentShape].fields;
+
+    ctx.font = "bold 14px monospace";
+    ctx.fillStyle = textColor;
+
+    const spacing = 600 / fields.length;
+
+    fields.forEach((field, i) => {
+
+        const x = spacing * (i + 0.5);
+
+        ctx.fillText(labels[field], x, 365);
+
+        ctx.fillText(
+            dimensions[field] + " blocks",
+            x,
+            385
+        );
+    });
 }
