@@ -74,32 +74,53 @@ pages.forEach(page => {
 });
 
 // ==============================
-// DARK AND LIGHT MODE
-// ==============================
+// =================================
+// CRAFTCOMMANDS FOUR THEME SYSTEM
+// =================================
 
-$("themeButton").addEventListener("click", () => {
+const availableThemes = [
+    "overworld",
+    "nether",
+    "diamond",
+    "inventory"
+];
 
-    document.body.classList.toggle("light-mode");
+const themeSelector =
+    document.getElementById("themeButton");
 
-    const light = document.body
-        .classList.contains("light-mode");
+function applyCraftTheme(theme) {
 
-    $("themeButton").textContent = light ? "☀️" : "🌙";
+    if (!availableThemes.includes(theme)) {
+        theme = "overworld";
+    }
 
-    localStorage.setItem(
-        "craftTheme",
-        light ? "light" : "dark"
-    );
-});
+    document.body.classList.remove("light-mode");
+    document.body.dataset.theme = theme;
 
-if (localStorage.getItem("craftTheme") === "light") {
+    themeSelector.value = theme;
 
-    document.body.classList.add("light-mode");
-
-    $("themeButton").textContent = "☀️";
+    try {
+        localStorage.setItem("craftTheme", theme);
+    } catch (error) {
+        // Theme still works without storage.
+    }
 }
 
-// ==============================
+let savedCraftTheme = "overworld";
+
+try {
+    savedCraftTheme =
+        localStorage.getItem("craftTheme")
+        || "overworld";
+} catch (error) {
+    savedCraftTheme = "overworld";
+}
+
+applyCraftTheme(savedCraftTheme);
+
+themeSelector.addEventListener("change", () => {
+    applyCraftTheme(themeSelector.value);
+});
 // BUILDING SHAPE SETTINGS
 // ==============================
 
