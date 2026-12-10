@@ -284,6 +284,28 @@ function generateCommands() {
     const width = Number($("width").value);
     const height = Number($("height").value);
     const minor = Number($("minorRadius").value);
+    // Circle dimension limits
+
+if (currentShape === "circle") {
+
+    if (!Number.isInteger(radius) ||
+        radius < 1 || radius > 3000) {
+        alert("Radius must be between 1 and 3000 blocks.");
+        return;
+    }
+
+    if (!Number.isInteger(height) ||
+        height < 1 || height > 300) {
+        alert("Height must be between 1 and 300 blocks.");
+        return;
+    }
+
+    if (!Number.isInteger(width) ||
+        width < 1 || width > 200) {
+        alert("Wall thickness must be between 1 and 200 blocks.");
+        return;
+    }
+}
 
     const dimensions = {
         radius, length, width, height,
@@ -441,7 +463,7 @@ function generateCommands() {
 
     // Generate a disk or circular ring
 
-    function circle(r, y1, y2, ring) {
+    function circle(r, y1, y2, ring, thickness = 1) {
 
         for (let z = -r; z <= r; z++) {
 
@@ -449,9 +471,9 @@ function generateCommands() {
                 Math.sqrt(r * r - z * z)
             );
 
-            const innerRadius = r - 1;
+            const innerRadius = r - thickness;
 
-            if (!ring || Math.abs(z) > innerRadius) {
+            if (!ring || innerRadius <= 0 || Math.abs(z) > innerRadius) {
 
                 fill(-outer, y1, z, outer, y2, z);
 
@@ -520,7 +542,7 @@ function generateCommands() {
 
             case "circle":
 
-                circle(radius, 0, 0, hollow);
+                circle(radius, 0, height - 1, hollow, width);
                 break;
 
             case "square":
@@ -966,6 +988,8 @@ $("generateButton").addEventListener(
 // ==============================
 
 function drawPreview() {
+
+    updateBlockCount();
     
     drawSolidPreview();
     
@@ -1894,4 +1918,272 @@ function drawSolidPreview() {
             385
         );
     });
+}
+// LIVE BLOCK COUNT
+
+function updateBlockCount() {
+
+    const radius = Number($("radius").value);
+    const length = Number($("length").value);
+    const width = Number($("width").value);
+    const height = Number($("height").value);
+    const minor = Number($("minorRadius").value);
+
+    const hollow = $("shapeType").value === "hollow";
+
+    const dimensions = {
+        radius,
+        length,
+        width,
+        height,
+        minorRadius: minor
+    };
+
+    const fields = shapeSettings[currentShape].fields;
+
+    if (fields.some(field =>
+        !Number.isInteger(dimensions[field]) ||
+        dimensions[field] < 1 ||
+        dimensions[field] > 3000
+    )) {
+        $("blockCount").textContent = "0";
+        return;
+    }
+
+    let total = 0;
+
+    function disk(r) {
+
+        if (r < 0) return 0;
+
+        let count = 0;
+
+        for (let x = -r; x <= r; x++) {
+
+            count += 2 * Math.floor(
+                Math.sqrt(r * r - x * x)
+            ) + 1;
+        }
+
+        return count;
+    }
+
+    function ring(r, thickness) {
+
+        return disk(r) -
+            (thickness >= r
+                ? 0
+                : disk(r - thickness));
+    }
+
+    function rectangle(l, w, outline) {
+
+        return outline
+            ? l * w -
+              Math.max(0, l - 2) *
+              Math.max(0, w - 2)
+            : l * w;
+    }
+
+    function box(l, w, h, outline) {
+
+        return outline
+            ? l * w * h -
+              Math.max(0, l - 2) *
+              Math.max(0, w - 2) *
+              Math.max(0, h - 2)
+            : l * w * h;
+    }
+
+    function sphere(r) {
+
+        if (r < 0) return 0;
+
+        let count = 0;
+
+        for (let y = -r; y <= r; y++) {
+
+            const remaining = r * r - y * y;
+            const limit = Math.floor(
+                Math.sqrt(remaining)
+            );
+
+            for (let z = -limit; z <= limit; z++) {
+
+                count += 2 * Math.floor(
+                    Math.sqrt(remaining - z * z)
+                ) + 1;
+            }
+        }
+
+        return count;
+    }
+
+    switch (currentShape) {
+
+        case "circle":
+
+            total = hollow
+                ? ring(radius, width) * height
+                : disk(radius) * height;
+            break;
+
+        case "square":
+
+            total = rectangle(length, length, hollow);
+            break;
+
+        case "rectangle":
+
+            total = rectangle(length, width, hollow);
+            break;
+
+        case "sphere":
+
+            if (radius > 150) {
+                $("blockCount").textContent = "Invalid radius";
+                return;
+            }
+
+            total = sphere(radius);
+
+            if (hollow) {
+                total -= sphere(radius - 1);
+            }
+
+            break;
+
+        case "cube":
+
+            total = box(length, length, length, hollow);
+            break;
+
+        case "pyramid":
+
+            for (let y = 0; y < height; y++) {
+
+                const inset = height === 1 ? 0 :
+                    Math.floor(
+                        y * Math.floor((length - 1) / 2)
+                        / (height - 1)
+                    );
+
+                const side = length - 2 * inset;
+
+                total += rectangle(
+                    side,
+                    side,
+                    hollow && y !== 0
+                );
+            }
+
+            break;
+
+        case "cylinder":
+
+            total = hollow
+                ? ring(radius, 1) * height
+                : disk(radius) * height;
+            break;
+
+        case "wall":
+
+            total = length * height;
+            break;
+
+        case "house":
+
+            if (length < 3 || width < 3 || height < 4) {
+                $("blockCount").textContent = "Invalid dimensions";
+                return;
+            }
+
+            total = box(length, width, height, true) - 2;
+            break;
+
+        case "tower":
+
+            total = ring(radius, 1) * height;
+            break;
+
+        case "bridge":
+        case "floor":
+
+            total = length * width;
+            break;
+
+        case "torus":
+
+            if (minor >= radius || radius + minor > 150) {
+                $("blockCount").textContent = "Invalid radius";
+                return;
+            }
+
+            for (let y = -minor; y <= minor; y++) {
+
+                const outer = Math.sqrt(
+                    minor * minor - y * y
+                );
+
+                const outerRadius = radius + outer;
+                const innerRadius = radius - outer;
+
+                let layerCount = 0;
+                const limit = Math.floor(outerRadius);
+
+                for (let z = -limit; z <= limit; z++) {
+
+                    const outerX = Math.floor(
+                        Math.sqrt(
+                            outerRadius ** 2 - z ** 2
+                        )
+                    );
+
+                    let innerCount = 0;
+
+                    if (Math.abs(z) < innerRadius) {
+
+                        const innerX = Math.ceil(
+                            Math.sqrt(
+                                innerRadius ** 2 - z ** 2
+                            )
+                        ) - 1;
+
+                        innerCount = 2 * innerX + 1;
+                    }
+
+                    layerCount += 2 * outerX + 1 -
+                        innerCount;
+                }
+
+                total += layerCount;
+            }
+
+            if (hollow) {
+                // Hollow torus surface count is estimated.
+                total = Math.round(
+                    total * (1 - ((minor - 1) / minor) ** 2)
+                );
+
+                $("blockCount").textContent =
+                    "≈ " + total.toLocaleString();
+
+                return;
+            }
+
+            break;
+
+        case "spiral":
+
+            total = height;
+            break;
+
+        case "clear":
+
+            total = length * width * height;
+            break;
+    }
+
+    $("blockCount").textContent =
+        Math.max(0, total).toLocaleString();
 }
