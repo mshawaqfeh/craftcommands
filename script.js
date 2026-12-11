@@ -96,6 +96,7 @@ function applyCraftTheme(theme) {
 
     document.body.classList.remove("light-mode");
     document.body.dataset.theme = theme;
+    updateMobsCategoryTheme();
 
     themeSelector.value = theme;
 
@@ -2186,4 +2187,43 @@ function updateBlockCount() {
 
     $("blockCount").textContent =
         Math.max(0, total).toLocaleString();
+}
+// MOBS CATEGORY THEME
+
+function updateMobsCategoryTheme() {
+
+    const left = document.getElementById("mobLeft");
+    const right = document.getElementById("mobRight");
+
+    if (!left || !right) return;
+
+    const theme = document.body.dataset.theme || "overworld";
+
+    if (theme === "overworld") {
+        left.src = "creeper.png";
+        right.src = "zombie.png";
+        left.alt = "Creeper";
+        right.alt = "Zombie";
+    }
+
+    else if (theme === "nether") {
+        left.src = "blaze.png";
+        right.src = "ghast.png";
+        left.alt = "Blaze";
+        right.alt = "Ghast";
+    }
+
+    else if (theme === "diamond") {
+        left.src = "allay.png";
+        right.src = "warden.png";
+        left.alt = "Allay";
+        right.alt = "Warden";
+    }
+
+    else if (theme === "inventory") {
+        left.src = "skeleton.png";
+        right.src = "enderman.png";
+        left.alt = "Skeleton";
+        right.alt = "Enderman";
+    }
 }
