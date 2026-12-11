@@ -649,3 +649,54 @@ code,
     font-family: monospace;
     letter-spacing: normal;
 }
+
+
+/* MOBS CATEGORY DESIGN */
+
+.mobs-card {
+    text-align: center;
+    overflow: hidden;
+}
+
+.mobs-display {
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#mobsTitle {
+    position: relative;
+    z-index: 3;
+    margin: 0;
+    font-size: 42px;
+    letter-spacing: 2px;
+}
+
+.mob-side {
+    position: absolute;
+    height: 90px;
+    width: auto;
+    z-index: 2;
+    image-rendering: pixelated;
+    transition: transform 0.25s ease;
+}
+
+.mob-left {
+    left: 20px;
+    transform: rotate(-18deg);
+}
+
+.mob-right {
+    right: 20px;
+    transform: rotate(18deg);
+}
+
+.mobs-card:hover .mob-left {
+    transform: rotate(-25deg) translateX(-6px);
+}
+
+.mobs-card:hover .mob-right {
+    transform: rotate(25deg) translateX(6px);
+}
