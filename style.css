@@ -685,17 +685,18 @@ code,
 }
 
 .mob-left {
-    left: 20px;
+    left: 0px;
+    top: 10px;
     transform: rotate(-18deg);
 }
 
 .mob-right {
-    right: 20px;
+    right: 0px;
+    top: 10px;
     transform: rotate(18deg);
 }
-
-.mobs-card:hover .mob-left {
-    transform: rotate(-25deg) translateX(-6px);
+.mobs-card:hover .mob-left {    
+transform: rotate(-25deg) translateX(-6px);
 }
 
 .mobs-card:hover .mob-right {
