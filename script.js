@@ -97,6 +97,7 @@ function applyCraftTheme(theme) {
     document.body.classList.remove("light-mode");
     document.body.dataset.theme = theme;
     updateMobsCategoryTheme();
+    updateWeaponsCategoryTheme();
 
     themeSelector.value = theme;
 
@@ -2225,5 +2226,44 @@ function updateMobsCategoryTheme() {
         right.src = "enderman.png";
         left.alt = "Skeleton";
         right.alt = "Enderman";
+    }
+}
+// WEAPONS CATEGORY THEME
+
+function updateWeaponsCategoryTheme() {
+
+    const left = document.getElementById("weaponLeft");
+    const right = document.getElementById("weaponRight");
+
+    if (!left || !right) return;
+
+    const theme = document.body.dataset.theme || "overworld";
+
+    if (theme === "overworld") {
+        left.src = "iron-chestplate.png";
+        right.src = "iron-sword.png";
+        left.alt = "Iron Chestplate";
+        right.alt = "Iron Sword";
+    }
+
+    else if (theme === "nether") {
+        left.src = "netherite-chestplate.png";
+        right.src = "netherite-sword.png";
+        left.alt = "Netherite Chestplate";
+        right.alt = "Netherite Sword";
+    }
+
+    else if (theme === "diamond") {
+        left.src = "diamond-chestplate.png";
+        right.src = "diamond-sword.png";
+        left.alt = "Diamond Chestplate";
+        right.alt = "Diamond Sword";
+    }
+
+    else if (theme === "inventory") {
+        left.src = "shield.png";
+        right.src = "bow.png";
+        left.alt = "Shield";
+        right.alt = "Bow";
     }
 }
