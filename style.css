@@ -676,8 +676,9 @@ code,
 
 .mob-side {
     position: absolute;
-    height: 90px;
-    width: auto;
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
     z-index: 2;
     image-rendering: pixelated;
     transition: transform 0.25s ease;
