@@ -98,6 +98,7 @@ function applyCraftTheme(theme) {
     document.body.dataset.theme = theme;
     updateMobsCategoryTheme();
     updateWeaponsCategoryTheme();
+    updatePlayersCategoryTheme();
 
     themeSelector.value = theme;
 
@@ -2265,5 +2266,46 @@ function updateWeaponsCategoryTheme() {
         right.src = "bow.png";
         left.alt = "Shield";
         right.alt = "Bow";
+    }
+}
+
+
+// PLAYERS CATEGORY THEME
+
+function updatePlayersCategoryTheme() {
+
+    const left = document.getElementById("playerLeft");
+    const right = document.getElementById("playerRight");
+
+    if (!left || !right) return;
+
+    const theme = document.body.dataset.theme || "overworld";
+
+    if (theme === "overworld") {
+        left.src = "alex.png";
+        right.src = "steve.png";
+        left.alt = "Alex";
+        right.alt = "Steve";
+    }
+
+    else if (theme === "nether") {
+        left.src = "alex-netherite.png";
+        right.src = "steve-netherite.png";
+        left.alt = "Netherite Alex";
+        right.alt = "Netherite Steve";
+    }
+
+    else if (theme === "diamond") {
+        left.src = "alex-diamond.png";
+        right.src = "steve-diamond.png";
+        left.alt = "Diamond Alex";
+        right.alt = "Diamond Steve";
+    }
+
+    else if (theme === "inventory") {
+        left.src = "alex-iron.png";
+        right.src = "steve-iron.png";
+        left.alt = "Iron Alex";
+        right.alt = "Iron Steve";
     }
 }
