@@ -738,13 +738,13 @@ transform: rotate(-25deg) translateX(-6px);
 }
 
 .weapon-left {
-    left: 0px;
+    left: -10px;
     top: 10px;
     transform: rotate(-18deg);
 }
 
 .weapon-right {
-    right: 0px;
+    right: -10px;
     top: 10px;
     transform: rotate(18deg);
 }
