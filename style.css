@@ -756,3 +756,57 @@ transform: rotate(-25deg) translateX(-6px);
 .weapons-card:hover .weapon-right {
     transform: rotate(25deg) translateX(6px);
 }
+
+
+/* PLAYERS CATEGORY DESIGN */
+
+.players-card {
+    text-align: center;
+    overflow: hidden;
+}
+
+.players-display {
+    position: relative;
+    height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#playersTitle {
+    position: relative;
+    z-index: 3;
+    margin: 0;
+    font-size: 28px !important;
+    letter-spacing: 2px;
+}
+
+.player-side {
+    position: absolute;
+    height: 60px;
+    width: 60px;
+    object-fit: contain;
+    z-index: 2;
+    image-rendering: pixelated;
+    transition: transform 0.25s ease;
+}
+
+.player-left {
+    left: -10px;
+    top: 10px;
+    transform: rotate(-18deg);
+}
+
+.player-right {
+    right: -10px;
+    top: 10px;
+    transform: rotate(18deg);
+}
+
+.players-card:hover .player-left {
+    transform: rotate(-25deg) translateX(-6px);
+}
+
+.players-card:hover .player-right {
+    transform: rotate(25deg) translateX(6px);
+}
