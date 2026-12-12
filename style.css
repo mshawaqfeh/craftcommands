@@ -723,7 +723,7 @@ transform: rotate(-25deg) translateX(-6px);
     position: relative;
     z-index: 3;
     margin: 0;
-    font-size: 36px !important;
+    font-size: 28px !important;
     letter-spacing: 2px;
 }
 
